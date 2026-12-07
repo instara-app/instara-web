@@ -1,59 +1,312 @@
-html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>کاوش | INSTARA</title>
+<title>explore-اکسپلور | INSTARA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f5f8;font-family:Tahoma,Arial;color:#222}
-header{background:#17172b;color:white;padding:20px;text-align:center;font-size:23px;font-weight:bold}
-main{max-width:600px;margin:20px auto;padding:15px}
-h2{text-align:center}
-.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:15px}
-.post{background:white;border-radius:15px;padding:18px;margin-top:18px;box-shadow:0 3px 12px #0001}
-.photo{height:220px;border-radius:12px;background:linear-gradient(135deg,#d9d4ff,#f6d9e8);display:grid;place-items:center;font-size:55px}
-.user{font-weight:bold;margin:15px 0}
-.caption{line-height:2;color:#555}
-button{border:0;background:#6556dc;color:white;padding:12px 18px;border-radius:10px;font-size:15px}
-a{color:#6556dc;text-decoration:none}
-.footer{text-align:center;margin:25px}
-.note{font-size:12px;color:#777;line-height:2}
+body{margin:0;background:#fff;color:#222;font-family:Tahoma,Arial}
+header{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-size:21px;font-weight:bold}
+header a{color:#222;text-decoration:none;font-size:23px}
+.search{padding:14px;max-width:700px;margin:auto}
+.search input{width:100%;border:0;background:#f1f1f1;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs button{flex:1;border:0;border-radius:8px;padding:11px;background:#eee;font-family:Tahoma}
+.tabs button.active{background:#222;color:white}
+.feed{max-width:600px;margin:auto;padding-bottom:70px}
+.post{border-bottom:8px solid #f5f5f5;padding:12px}
+.userrow{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.username{font-weight:bold;cursor:pointer;font-size:14px}
+.follow{margin-right:auto;border:0;border-radius:7px;padding:8px 13px;background:#222;color:white;font-family:Tahoma;font-size:12px}
+.follow.following{background:#eee;color:#222}
+.postimg{width:100%;max-height:500px;object-fit:cover;border-radius:5px;display:block;background:#eee}
+.actions{display:flex;align-items:center;gap:17px;padding:12px 2px 5px}
+.action{border:0;background:none;font-size:23px;padding:0;cursor:pointer;color:#222}
+.action.active{color:#e32350}
+.count{font-size:12px;color:#555}
+.caption{font-size:13px;margin:7px 0}
+.comments{margin-top:8px}
+.comment-list{font-size:12px;color:#555;margin:5px 0}
+.comment-form{display:flex;gap:6px;margin-top:8px}
+.comment-form input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:9px;font:12px Tahoma}
+.comment-form button{border:0;background:#222;color:white;border-radius:8px;padding:8px 12px;font-family:Tahoma}
+.empty{padding:35px;text-align:center;color:#888}
+nav{position:fixed;bottom:0;left:0;right:0;height:55px;background:white;border-top:1px solid #eee;display:flex;align-items:center;justify-content:space-around;font-size:23px;z-index:5}
+nav a{color:#222;text-decoration:none}
 </style>
 </head>
 <body>
-<header>INSTARA</header>
-<main>
-<h2>کاوش و کشف</h2>
-<input class="search" placeholder="جستجوی کاربران و پست‌ها..." oninput="searchPosts(this.value)">
-<div id="posts">
-<div class="post">
-<div class="user">@instara_user</div>
-<div class="photo">📸</div>
-<p class="caption">به دنیای اینستارا خوش آمدید ❤️</p>
-<button onclick="alert('لایک واقعی پس از اتصال سرور فعال می‌شود')">♡ پسندیدن</button>
-<p class="note">این پست نمونه نمایشی است.</p>
-</div>
-<div class="post">
-<div class="user">@creative_user</div>
-<div class="photo">🌅</div>
-<p class="caption">لحظه‌های زیبا را با دیگران به اشتراک بگذارید.</p>
-<button onclick="alert('لایک واقعی پس از اتصال سرور فعال می‌شود')">♡ پسندیدن</button>
-<p class="note">این پست نمونه نمایشی است.</p>
+
+<header>
+<a href="./index.html">⌂</a>
+<div class="logo">explore-اکسپلور</div>
+<a href="./profile.html">♙</a>
+</header>
+
+<div class="search">
+<input id="search" type="search" placeholder="جست‌وجوی افراد و پست‌ها..." autocomplete="off">
+<div class="tabs">
+<button class="active" data-type="all">همه</button>
+<button data-type="people">افراد</button>
+<button data-type="posts">پست‌ها</button>
 </div>
 </div>
-<div class="footer">
-<p><a href="index.html">خانه</a> | <a href="profile.html">پروفایل</a> | <a href="signup.html">ثبت‌نام</a></p>
-</div>
-</main>
+
+<div class="feed" id="feed"></div>
+
+<nav>
+<a href="./index.html">⌂</a>
+<a href="./explore.html">⌕</a>
+<a href="./profile.html">♙</a>
+</nav>
+
 <script>
-function searchPosts(value){
-document.querySelectorAll('.post').forEach(post=>{
-post.style.display=post.innerText.toLowerCase().includes(value.toLowerCase())?'block':'none';
+const people=[
+{user:"maryam",name:"مریم",image:"https://i.pravatar.cc/200?img=5"},
+{user:"ali",name:"علی",image:"https://i.pravatar.cc/200?img=8"},
+{user:"sara",name:"سارا",image:"https://i.pravatar.cc/200?img=15"},
+{user:"reza",name:"رضا",image:"https://i.pravatar.cc/200?img=20"}
+];
+
+const samplePosts=[
+{user:"maryam",name:"مریم",avatar:"https://i.pravatar.cc/200?img=5",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",caption:"یک روز زیبا 🌸"},
+{user:"ali",name:"علی",avatar:"https://i.pravatar.cc/200?img=8",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",caption:"زندگی زیباست ❤️"},
+{user:"sara",name:"سارا",avatar:"https://i.pravatar.cc/200?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",caption:"آرامش در طبیعت"},
+{user:"reza",name:"رضا",avatar:"https://i.pravatar.cc/200?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800",caption:"طبیعت زیبا"}
+];
+
+function readData(key,fallback){
+try{
+const value=JSON.parse(localStorage.getItem(key));
+return value===null?fallback:value;
+}catch(e){return fallback;}
+}
+function saveData(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
+function currentUser(){
+return localStorage.getItem("instaraCurrentUser")||"me";
+}
+function getPosts(){
+let result=samplePosts.map((p,i)=>({...p,id:"sample"+i}));
+["instaraPosts","instaraOwnPosts"].forEach(key=>{
+const list=readData(key,[]);
+if(Array.isArray(list)){
+list.forEach((p,i)=>{
+const image=p.image||p.photo||p.url;
+if(image){
+result.unshift({
+id:p.id||key+i,
+user:p.user||"me",
+name:p.name||p.user||"کاربر اینستارا",
+avatar:p.avatar||"https://i.pravatar.cc/200?img=12",
+image:image,
+caption:p.caption||""
 });
 }
+});
+}
+});
+return result;
+}
+let type="all";
+const feed=document.getElementById("feed");
+const search=document.getElementById("search");
+
+function openProfile(user){
+location.href="./profile.html?user="+encodeURIComponent(user);
+}
+function render(){
+feed.innerHTML="";
+const q=search.value.trim().toLowerCase();
+const posts=getPosts();
+const follows=readData("instaraFollows",[]);
+const likes=readData("instaraLikes",[]);
+const saved=readData("instaraSaved",[]);
+const comments=readData("instaraComments",{});
+let shown=0;
+
+if(type==="all"||type==="people"){
+people.filter(p=>!q||p.name.toLowerCase().includes(q)||p.user.toLowerCase().includes(q))
+.forEach(p=>{
+shown++;
+const card=document.createElement("div");
+card.className="post";
+const row=document.createElement("div");
+row.className="userrow";
+const img=document.createElement("img");
+img.className="avatar";
+img.src=p.image;
+const name=document.createElement("span");
+name.className="username";
+name.textContent=p.name;
+name.onclick=()=>openProfile(p.user);
+const button=document.createElement("button");
+button.className="follow";
+const isFollowing=follows.includes(p.user);
+button.textContent=isFollowing?"دنبال می‌کنید":"دنبال کردن";
+if(isFollowing)button.classList.add("following");
+button.onclick=()=>{
+let list=readData("instaraFollows",[]);
+if(list.includes(p.user))list=list.filter(x=>x!==p.user);
+else list.push(p.user);
+saveData("instaraFollows",list);
+render();
+};
+row.append(img,name,button);
+card.appendChild(row);
+feed.appendChild(card);
+});
+}
+
+if(type==="all"||type==="posts"){
+posts.filter(p=>!q||
+String(p.caption).toLowerCase().includes(q)||
+String(p.name).toLowerCase().includes(q)||
+String(p.user).toLowerCase().includes(q))
+.forEach(p=>{
+shown++;
+const card=document.createElement("article");
+card.className="post";
+
+const row=document.createElement("div");
+row.className="userrow";
+const avatar=document.createElement("img");
+avatar.className="avatar";
+avatar.src=p.avatar;
+const name=document.createElement("span");
+name.className="username";
+name.textContent=p.name;
+name.onclick=()=>openProfile(p.user);
+
+const follow=document.createElement("button");
+follow.className="follow";
+let followList=readData("instaraFollows",[]);
+const isFollowing=followList.includes(p.user);
+follow.textContent=isFollowing?"دنبال می‌کنید":"دنبال کردن";
+if(isFollowing)follow.classList.add("following");
+follow.onclick=()=>{
+let list=readData("instaraFollows",[]);
+list=list.includes(p.user)?list.filter(x=>x!==p.user):[...list,p.user];
+saveData("instaraFollows",list);
+render();
+};
+row.append(avatar,name,follow);
+
+const photo=document.createElement("img");
+photo.className="postimg";
+photo.src=p.image;
+photo.alt=p.caption||"پست";
+photo.loading="lazy";
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const like=document.createElement("button");
+like.className="action";
+const liked=likes.includes(p.id);
+like.textContent=liked?"♥":"♡";
+if(liked)like.classList.add("active");
+like.onclick=()=>{
+let list=readData("instaraLikes",[]);
+list=list.includes(p.id)?list.filter(x=>x!==p.id):[...list,p.id];
+saveData("instaraLikes",list);
+render();
+};
+
+const likeCount=document.createElement("span");
+likeCount.className="count";
+likeCount.textContent=liked?"۱ پسند":"پسند";
+
+const commentButton=document.createElement("button");
+commentButton.className="action";
+commentButton.textContent="💬";
+commentButton.onclick=()=>{
+const input=card.querySelector(".comment-input");
+input.focus();
+};
+
+const share=document.createElement("button");
+share.className="action";
+share.textContent="➤";
+share.onclick=async()=>{
+const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"profile.html?user="+encodeURIComponent(p.user);
+try{
+if(navigator.share)await navigator.share({title:"پست اینستارا",text:p.caption,url:url});
+else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert("لینک کپی شد");}
+else prompt("لینک پست:",url);
+}catch(e){}
+};
+
+const save=document.createElement("button");
+save.className="action";
+const isSaved=saved.includes(p.id);
+save.textContent=isSaved?"🔖":"♧";
+if(isSaved)save.classList.add("active");
+save.onclick=()=>{
+let list=readData("instaraSaved",[]);
+list=list.includes(p.id)?list.filter(x=>x!==p.id):[...list,p.id];
+saveData("instaraSaved",list);
+render();
+};
+
+actions.append(like,likeCount,commentButton,share,save);
+
+const caption=document.createElement("div");
+caption.className="caption";
+caption.textContent=p.name+"  "+p.caption;
+
+const commentArea=document.createElement("div");
+commentArea.className="comments";
+const commentList=document.createElement("div");
+commentList.className="comment-list";
+const postComments=Array.isArray(comments[p.id])?comments[p.id]:[];
+commentList.textContent=postComments.map(c=>c.name+": "+c.text).join("  |  ");
+const form=document.createElement("form");
+form.className="comment-form";
+const input=document.createElement("input");
+input.className="comment-input";
+input.placeholder="نوشتن نظر...";
+const submit=document.createElement("button");
+submit.type="submit";
+submit.textContent="ارسال";
+form.append(input,submit);
+form.onsubmit=e=>{
+e.preventDefault();
+const text=input.value.trim();
+if(!text)return;
+let all=readData("instaraComments",{});
+if(!Array.isArray(all[p.id]))all[p.id]=[];
+all[p.id].push({name:currentUser(),text:text});
+saveData("instaraComments",all);
+render();
+};
+commentArea.append(commentList,form);
+
+card.append(row,photo,actions,caption,commentArea);
+feed.appendChild(card);
+});
+}
+
+if(shown===0){
+feed.innerHTML='<div class="empty">نتیجه‌ای پیدا نشد</div>';
+}
+}
+
+search.addEventListener("input",render);
+document.querySelectorAll(".tabs button").forEach(button=>{
+button.onclick=()=>{
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+type=button.dataset.type;
+render();
+};
+});
+render();
 </script>
 </body>
 </html>
-```
