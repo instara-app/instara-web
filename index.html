@@ -17,8 +17,10 @@ main{max-width:500px;margin:auto;padding:12px}
 .story-name:hover{color:#c13584}
 .post{background:white;border:1px solid #ddd;border-radius:12px;margin-bottom:20px;overflow:hidden}
 .user{display:flex;align-items:center;gap:10px;padding:12px}
-.user a{display:flex;align-items:center;gap:10px;color:#222;text-decoration:none}
+.user a{display:flex;align-items:center;gap:10px;color:#222;text-decoration:none;min-width:0}
 .user img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.follow-btn{margin-right:auto;white-space:nowrap;border:0;border-radius:7px;padding:8px 12px;background:#1877f2;color:white;font-family:Tahoma,Arial;font-size:12px;cursor:pointer}
+.follow-btn.active{background:#eee;color:#222;border:1px solid #ddd}
 .photo{width:100%;display:block;max-height:550px;object-fit:cover}
 .actions{display:flex;gap:22px;padding:12px}
 .actions button{border:0;background:none;font-size:25px;cursor:pointer}
@@ -33,6 +35,7 @@ main{max-width:500px;margin:auto;padding:12px}
 .story-view img{width:100%;max-width:450px;max-height:75vh;object-fit:contain}
 .story-view button{background:#c13584;color:white;border:0;border-radius:20px;padding:12px 25px;margin:12px;font-size:16px}
 .story-view .close{position:absolute;top:15px;right:15px;background:#333}
+@media(max-width:360px){.follow-btn{font-size:10px;padding:7px 8px}.user{gap:7px}.user a{gap:7px}}
 </style>
 </head>
 <body>
@@ -41,7 +44,6 @@ main{max-width:500px;margin:auto;padding:12px}
 <div class="stories" id="stories"></div>
 <div id="feed"></div>
 </main>
-
 <div class="story-view" id="storyView">
 <button class="close" id="closeStory">✕ بستن</button>
 <strong id="storyName"></strong>
@@ -57,11 +59,21 @@ const samples=[
 {user:"reza",name:"رضا",avatar:"https://i.pravatar.cc/100?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800",caption:"طبیعت زیبا"}
 ];
 
-const currentUser=localStorage.getItem("instaraCurrentUser")||"me";
-const ownPosts=JSON.parse(localStorage.getItem("instaraPosts")||"[]");
+function readData(key,fallback){
+try{
+const value=JSON.parse(localStorage.getItem(key));
+return value===null?fallback:value;
+}catch(e){return fallback;}
+}
+function saveData(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
 
+const currentUser=localStorage.getItem("instaraCurrentUser")||"me";
+const currentId=String(currentUser).toLowerCase();
+const ownPosts=readData("instaraPosts",[]);
 const posts=[
-...ownPosts.map((p,i)=>({
+...(Array.isArray(ownPosts)?ownPosts:[]).map((p,i)=>({
 user:currentUser,
 name:currentUser,
 avatar:localStorage.getItem("instaraProfilePhoto")||"https://i.pravatar.cc/100?img=12",
@@ -72,14 +84,17 @@ id:"mine"+i
 ...samples.map((p,i)=>({...p,id:"sample"+i}))
 ];
 
-let likes=JSON.parse(localStorage.getItem("instaraLikes")||"{}");
-let saved=JSON.parse(localStorage.getItem("instaraSaved")||"[]");
-let comments=JSON.parse(localStorage.getItem("instaraComments")||"{}");
+let likes=readData("instaraLikes",{});
+let saved=readData("instaraSaved",[]);
+let comments=readData("instaraComments",{});
+let follows=readData("instaraFollows",[]);
+if(!Array.isArray(follows))follows=[];
+let followersData=readData("instaraFollowers",{});
+if(!followersData||Array.isArray(followersData)||typeof followersData!=="object")followersData={};
 
 function openProfile(username){
 window.location.href="./profile.html?user="+encodeURIComponent(username);
 }
-
 function openStory(person){
 document.getElementById("storyName").textContent=person.name;
 document.getElementById("storyImage").src=person.image;
@@ -88,29 +103,24 @@ openProfile(person.user);
 };
 document.getElementById("storyView").style.display="flex";
 }
-
 function closeStory(){
 document.getElementById("storyView").style.display="none";
 document.getElementById("storyImage").src="";
 }
-
 document.getElementById("closeStory").addEventListener("click",closeStory);
 
 function renderStories(){
 const box=document.getElementById("stories");
 box.innerHTML="";
-
 const mine={
 user:currentUser,
 name:"داستان شما",
 avatar:localStorage.getItem("instaraProfilePhoto")||"https://i.pravatar.cc/100?img=12",
 image:ownPosts.length?(ownPosts[ownPosts.length-1].image||ownPosts[ownPosts.length-1].photo||ownPosts[ownPosts.length-1].url):"https://i.pravatar.cc/100?img=12"
 };
-
 [mine,...samples].forEach(person=>{
 const item=document.createElement("div");
 item.className="story";
-
 const img=document.createElement("img");
 img.className="story-avatar";
 img.src=person.avatar;
@@ -120,7 +130,6 @@ e.preventDefault();
 e.stopPropagation();
 openStory(person);
 });
-
 const name=document.createElement("div");
 name.className="story-name";
 name.textContent=person.name;
@@ -129,79 +138,108 @@ e.preventDefault();
 e.stopPropagation();
 openProfile(person.user);
 });
-
 item.append(img,name);
 box.appendChild(item);
 });
 }
 
+function updateFollowButton(button,userId){
+const active=follows.includes(userId);
+button.textContent=active?"دنبال می‌کنید":"دنبال کردن";
+button.classList.toggle("active",active);
+}
+
+function toggleFollow(userId,button){
+if(follows.includes(userId)){
+follows=follows.filter(x=>x!==userId);
+}else{
+follows.push(userId);
+}
+saveData("instaraFollows",follows);
+
+let list=Array.isArray(followersData[userId])?followersData[userId]:[];
+if(follows.includes(userId)){
+if(!list.includes(currentId))list.push(currentId);
+}else{
+list=list.filter(x=>x!==currentId);
+}
+followersData[userId]=list;
+saveData("instaraFollowers",followersData);
+updateFollowButton(button,userId);
+}
+
 function render(){
 const feed=document.getElementById("feed");
 feed.innerHTML="";
-
 posts.forEach(p=>{
 if(!p.image)return;
-
 const card=document.createElement("article");
 card.className="post";
-
 const user=document.createElement("div");
 user.className="user";
+
+const userId=String(p.user||"").trim().toLowerCase();
+const isOwn=userId===currentId||userId==="me";
 
 const profileLink=document.createElement("a");
 profileLink.href="./profile.html?user="+encodeURIComponent(p.user);
 
 const avatar=document.createElement("img");
-avatar.src=p.avatar;
+avatar.src=p.avatar||"https://i.pravatar.cc/100?img=12";
 avatar.alt="عکس پروفایل";
-
 const name=document.createElement("strong");
-name.textContent=p.name;
-
+name.textContent=p.name||p.user;
 profileLink.append(avatar,name);
 user.appendChild(profileLink);
+
+if(!isOwn){
+const followButton=document.createElement("button");
+followButton.type="button";
+followButton.className="follow-btn";
+updateFollowButton(followButton,userId);
+followButton.addEventListener("click",function(){
+toggleFollow(userId,followButton);
+});
+user.appendChild(followButton);
+}
 
 const photo=document.createElement("img");
 photo.className="photo";
 photo.src=p.image;
+photo.alt="تصویر پست";
 
 const actions=document.createElement("div");
 actions.className="actions";
-
 const like=document.createElement("button");
 like.textContent=likes[p.id]?"❤️":"🤍";
 like.onclick=()=>{
 if(likes[p.id])delete likes[p.id];
 else likes[p.id]=true;
-localStorage.setItem("instaraLikes",JSON.stringify(likes));
+saveData("instaraLikes",likes);
 render();
 };
 
 const commentButton=document.createElement("button");
 commentButton.textContent="💬";
-
 const save=document.createElement("button");
 save.textContent=saved.includes(p.id)?"🔖":"📑";
 save.onclick=()=>{
 if(saved.includes(p.id))saved=saved.filter(x=>x!==p.id);
 else saved.push(p.id);
-localStorage.setItem("instaraSaved",JSON.stringify(saved));
+saveData("instaraSaved",saved);
 render();
 };
-
 actions.append(like,commentButton,save);
 
 const count=document.createElement("div");
 count.className="count";
 count.textContent=likes[p.id]?"۱ لایک":"پسندی ثبت نشده";
-
 const caption=document.createElement("div");
 caption.className="caption";
 caption.textContent=p.name+" "+p.caption;
 
 const commentArea=document.createElement("div");
 commentArea.className="comments";
-
 function showComments(){
 commentArea.innerHTML="";
 (comments[p.id]||[]).forEach(c=>{
@@ -214,10 +252,8 @@ commentArea.appendChild(line);
 
 const commentBox=document.createElement("div");
 commentBox.className="comment-box";
-
 const input=document.createElement("input");
 input.placeholder="نظر خود را بنویسید...";
-
 const send=document.createElement("button");
 send.textContent="ارسال";
 
@@ -226,11 +262,10 @@ const value=input.value.trim();
 if(!value)return;
 if(!comments[p.id])comments[p.id]=[];
 comments[p.id].push(value);
-localStorage.setItem("instaraComments",JSON.stringify(comments));
+saveData("instaraComments",comments);
 input.value="";
 showComments();
 }
-
 send.onclick=sendComment;
 input.addEventListener("keydown",e=>{
 if(e.key==="Enter")sendComment();
