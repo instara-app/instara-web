@@ -4,309 +4,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>explore-اکسپلور | INSTARA</title>
+<title>اکسپلور | INSTARA</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#222;font-family:Tahoma,Arial}
-header{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:5}
-.logo{font-size:21px;font-weight:bold}
-header a{color:#222;text-decoration:none;font-size:23px}
-.search{padding:14px;max-width:700px;margin:auto}
-.search input{width:100%;border:0;background:#f1f1f1;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
-.tabs{display:flex;gap:8px;margin-top:12px}
-.tabs button{flex:1;border:0;border-radius:8px;padding:11px;background:#eee;font-family:Tahoma}
-.tabs button.active{background:#222;color:white}
-.feed{max-width:600px;margin:auto;padding-bottom:70px}
-.post{border-bottom:8px solid #f5f5f5;padding:12px}
-.userrow{display:flex;align-items:center;gap:9px;margin-bottom:10px}
-.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.username{font-weight:bold;cursor:pointer;font-size:14px}
-.follow{margin-right:auto;border:0;border-radius:7px;padding:8px 13px;background:#222;color:white;font-family:Tahoma;font-size:12px}
-.follow.following{background:#eee;color:#222}
-.postimg{width:100%;max-height:500px;object-fit:cover;border-radius:5px;display:block;background:#eee}
-.actions{display:flex;align-items:center;gap:17px;padding:12px 2px 5px}
-.action{border:0;background:none;font-size:23px;padding:0;cursor:pointer;color:#222}
-.action.active{color:#e32350}
-.count{font-size:12px;color:#555}
-.caption{font-size:13px;margin:7px 0}
-.comments{margin-top:8px}
-.comment-list{font-size:12px;color:#555;margin:5px 0}
-.comment-form{display:flex;gap:6px;margin-top:8px}
-.comment-form input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:9px;font:12px Tahoma}
-.comment-form button{border:0;background:#222;color:white;border-radius:8px;padding:8px 12px;font-family:Tahoma}
-.empty{padding:35px;text-align:center;color:#888}
-nav{position:fixed;bottom:0;left:0;right:0;height:55px;background:white;border-top:1px solid #eee;display:flex;align-items:center;justify-content:space-around;font-size:23px;z-index:5}
-nav a{color:#222;text-decoration:none}
+header{height:58px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;background:white;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#222}
+header button{border:0;background:none;font-size:23px}
+.search{padding:12px}
+.search input{width:100%;border:0;background:#f1f1f1;border-radius:10px;padding:13px;font-size:14px;outline:none}
+.tabs{display:flex;gap:25px;padding:8px 15px;border-bottom:1px solid #eee}
+.tabs button{border:0;background:none;padding:9px 3px;font-size:14px;color:#777}
+.tabs button.active{color:#111;border-bottom:2px solid #111;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:65px}
+.tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .multi{position:absolute;top:7px;left:7px;color:white;font-size:18px;text-shadow:0 1px 5px #333}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:55px;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:5}
+.bottom a{font-size:23px;color:#222;text-decoration:none}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:12px}
+.modal{background:white;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:8px}
+.modal img{width:100%;max-height:55vh;object-fit:contain;background:#111;display:block}
+.modalhead{display:flex;align-items:center;gap:10px;padding:12px}
+.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.username{font-weight:bold;font-size:14px}
+.follow{margin-right:auto;border:0;background:#0095f6;color:white;padding:7px 13px;border-radius:6px}
+.actions{display:flex;gap:18px;padding:12px 14px;font-size:25px}
+.actions button{border:0;background:none;font-size:25px;padding:0;cursor:pointer}
+.actions .save{margin-right:auto}
+.info{padding:0 14px 12px;font-size:13px}
+.commentarea{display:flex;border-top:1px solid #eee;padding:10px;gap:8px}
+.commentarea input{flex:1;border:0;outline:none;font-size:14px}
+.commentarea button{border:0;background:none;color:#0095f6;font-weight:bold}
+.comments{padding:0 14px 12px;font-size:13px}
+.close{position:fixed;top:12px;left:15px;color:white;font-size:30px;background:none;border:0;z-index:12}
+.empty{padding:40px 10px;text-align:center;color:#888;grid-column:1/4}
 </style>
 </head>
 <body>
 
 <header>
-<a href="./index.html">⌂</a>
-<div class="logo">explore-اکسپلور</div>
-<a href="./profile.html">♙</a>
+<div class="logo">INSTARA</div>
+<button onclick="location.href='index.html'">⌂</button>
 </header>
 
 <div class="search">
-<input id="search" type="search" placeholder="جست‌وجوی افراد و پست‌ها..." autocomplete="off">
+<input id="search" type="search" placeholder="جست‌وجوی افراد و پست‌ها..." oninput="render()">
+</div>
+
 <div class="tabs">
-<button class="active" data-type="all">همه</button>
-<button data-type="people">افراد</button>
-<button data-type="posts">پست‌ها</button>
-</div>
+<button class="active" id="allTab" onclick="setTab('all',this)">کاوش و کشف</button>
+<button id="peopleTab" onclick="setTab('people',this)">افراد</button>
 </div>
 
-<div class="feed" id="feed"></div>
+<div class="grid" id="grid"></div>
 
-<nav>
-<a href="./index.html">⌂</a>
-<a href="./explore.html">⌕</a>
-<a href="./profile.html">♙</a>
+<nav class="bottom">
+<a href="index.html" title="خانه">⌂</a>
+<a href="explore.html" title="اکسپلور">⌕</a>
+<a href="index.html" title="ایجاد پست">＋</a>
+<a href="index.html" title="فعالیت‌ها">♡</a>
+<a href="profile.html" title="نمایه">♙</a>
 </nav>
 
+<div class="overlay" id="overlay" onclick="closeOutside(event)">
+<button class="close" onclick="closeModal()">×</button>
+<div class="modal" id="modal"></div>
+</div>
+
 <script>
-const people=[
-{user:"maryam",name:"مریم",image:"https://i.pravatar.cc/200?img=5"},
-{user:"ali",name:"علی",image:"https://i.pravatar.cc/200?img=8"},
-{user:"sara",name:"سارا",image:"https://i.pravatar.cc/200?img=15"},
-{user:"reza",name:"رضا",image:"https://i.pravatar.cc/200?img=20"}
+const sampleUsers=[
+{id:"maryam",name:"مریم",avatar:"https://i.pravatar.cc/150?img=47"},
+{id:"ali",name:"علی",avatar:"https://i.pravatar.cc/150?img=12"},
+{id:"sara",name:"سارا",avatar:"https://i.pravatar.cc/150?img=44"},
+{id:"reza",name:"رضا",avatar:"https://i.pravatar.cc/150?img=13"}
 ];
 
 const samplePosts=[
-{user:"maryam",name:"مریم",avatar:"https://i.pravatar.cc/200?img=5",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",caption:"یک روز زیبا 🌸"},
-{user:"ali",name:"علی",avatar:"https://i.pravatar.cc/200?img=8",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",caption:"زندگی زیباست ❤️"},
-{user:"sara",name:"سارا",avatar:"https://i.pravatar.cc/200?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",caption:"آرامش در طبیعت"},
-{user:"reza",name:"رضا",avatar:"https://i.pravatar.cc/200?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800",caption:"طبیعت زیبا"}
+{id:"p1",user:"maryam",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700",caption:"زندگی زیباست 🌸"},
+{id:"p2",user:"ali",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700",caption:"یک روز عالی"},
+{id:"p3",user:"sara",image:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700",caption:"سلام به همه ❤️"},
+{id:"p4",user:"reza",image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700",caption:"طبیعت همیشه زیباست"},
+{id:"p5",user:"maryam",image:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=700",caption:"لحظه‌های خوب"},
+{id:"p6",user:"ali",image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",caption:"آرامش شب"}
 ];
 
-function readData(key,fallback){
-try{
-const value=JSON.parse(localStorage.getItem(key));
-return value===null?fallback:value;
-}catch(e){return fallback;}
-}
-function saveData(key,value){
-localStorage.setItem(key,JSON.stringify(value));
-}
-function currentUser(){
-return localStorage.getItem("instaraCurrentUser")||"me";
-}
-function getPosts(){
-let result=samplePosts.map((p,i)=>({...p,id:"sample"+i}));
-["instaraPosts","instaraOwnPosts"].forEach(key=>{
-const list=readData(key,[]);
-if(Array.isArray(list)){
-list.forEach((p,i)=>{
-const image=p.image||p.photo||p.url;
-if(image){
-result.unshift({
-id:p.id||key+i,
-user:p.user||"me",
-name:p.name||p.user||"کاربر اینستارا",
-avatar:p.avatar||"https://i.pravatar.cc/200?img=12",
-image:image,
-caption:p.caption||""
-});
-}
-});
-}
-});
-return result;
-}
-let type="all";
-const feed=document.getElementById("feed");
-const search=document.getElementById("search");
+let activeTab="all";
+let currentPost=null;
 
-function openProfile(user){
-location.href="./profile.html?user="+encodeURIComponent(user);
+function read(key, fallback){
+ try{return JSON.parse(localStorage.getItem(key))||fallback}
+ catch(e){return fallback}
+}
+function write(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function getPosts(){
+ let saved=read("instaraPosts",[]);
+ let own=read("instaraOwnPosts",[]);
+ return [...samplePosts,...saved,...own].filter((p,i,a)=>a.findIndex(x=>String(x.id)===String(p.id))===i);
+}
+function getUser(id){
+ return sampleUsers.find(u=>u.id===id)||{id:id,name:id||"کاربر",avatar:"https://i.pravatar.cc/150?u="+encodeURIComponent(id)};
+}
+function getFollows(){return read("instaraFollows",[])}
+function isFollowing(id){return getFollows().includes(id)}
+function toggleFollow(id){
+ let follows=getFollows();
+ if(follows.includes(id))follows=follows.filter(x=>x!==id);
+ else follows.push(id);
+ write("instaraFollows",follows);
+ let counts=read("instaraFollowers",{});
+ counts[id]=Math.max(0,(Number(counts[id])||0)+(follows.includes(id)?1:-1));
+ write("instaraFollowers",counts);
+ render();
+ if(currentPost)openPost(currentPost.id);
+}
+function getLikes(){return read("instaraLikes",[])}
+function toggleLike(id){
+ let likes=getLikes();
+ likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];
+ write("instaraLikes",likes);
+ if(currentPost)openPost(id);
+ render();
+}
+function getSaved(){return read("instaraSaved",[])}
+function toggleSave(id){
+ let saved=getSaved();
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+ write("instaraSaved",saved);
+ if(currentPost)openPost(id);
+}
+function setTab(tab,btn){
+ activeTab=tab;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
 }
 function render(){
-feed.innerHTML="";
-const q=search.value.trim().toLowerCase();
-const posts=getPosts();
-const follows=readData("instaraFollows",[]);
-const likes=readData("instaraLikes",[]);
-const saved=readData("instaraSaved",[]);
-const comments=readData("instaraComments",{});
-let shown=0;
-
-if(type==="all"||type==="people"){
-people.filter(p=>!q||p.name.toLowerCase().includes(q)||p.user.toLowerCase().includes(q))
-.forEach(p=>{
-shown++;
-const card=document.createElement("div");
-card.className="post";
-const row=document.createElement("div");
-row.className="userrow";
-const img=document.createElement("img");
-img.className="avatar";
-img.src=p.image;
-const name=document.createElement("span");
-name.className="username";
-name.textContent=p.name;
-name.onclick=()=>openProfile(p.user);
-const button=document.createElement("button");
-button.className="follow";
-const isFollowing=follows.includes(p.user);
-button.textContent=isFollowing?"دنبال می‌کنید":"دنبال کردن";
-if(isFollowing)button.classList.add("following");
-button.onclick=()=>{
-let list=readData("instaraFollows",[]);
-if(list.includes(p.user))list=list.filter(x=>x!==p.user);
-else list.push(p.user);
-saveData("instaraFollows",list);
-render();
-};
-row.append(img,name,button);
-card.appendChild(row);
-feed.appendChild(card);
-});
+ let grid=document.getElementById("grid");
+ let q=document.getElementById("search").value.trim().toLowerCase();
+ grid.innerHTML="";
+ if(activeTab==="people"){
+  let users=sampleUsers.filter(u=>u.name.toLowerCase().includes(q)||u.id.toLowerCase().includes(q));
+  users.forEach(u=>{
+   let tile=document.createElement("div");
+   tile.className="tile";
+   tile.innerHTML='<img src="'+u.avatar+'" alt="'+u.name+'" style="object-fit:cover">';
+   tile.onclick=()=>location.href="profile.html?user="+encodeURIComponent(u.id);
+   grid.appendChild(tile);
+  });
+  if(!users.length)grid.innerHTML='<div class="empty">موردی پیدا نشد</div>';
+  return;
+ }
+ let posts=getPosts().filter(p=>{
+  let u=getUser(p.user);
+  return (p.caption||"").toLowerCase().includes(q)||u.name.toLowerCase().includes(q)||u.id.toLowerCase().includes(q);
+ });
+ posts.forEach(p=>{
+  let tile=document.createElement("div");
+  tile.className="tile";
+  let img=document.createElement("img");
+  img.src=p.image||"https://picsum.photos/500";
+  img.alt=p.caption||"پست";
+  tile.appendChild(img);
+  tile.onclick=()=>openPost(p.id);
+  grid.appendChild(tile);
+ });
+ if(!posts.length)grid.innerHTML='<div class="empty">پستی پیدا نشد</div>';
 }
-
-if(type==="all"||type==="posts"){
-posts.filter(p=>!q||
-String(p.caption).toLowerCase().includes(q)||
-String(p.name).toLowerCase().includes(q)||
-String(p.user).toLowerCase().includes(q))
-.forEach(p=>{
-shown++;
-const card=document.createElement("article");
-card.className="post";
-
-const row=document.createElement("div");
-row.className="userrow";
-const avatar=document.createElement("img");
-avatar.className="avatar";
-avatar.src=p.avatar;
-const name=document.createElement("span");
-name.className="username";
-name.textContent=p.name;
-name.onclick=()=>openProfile(p.user);
-
-const follow=document.createElement("button");
-follow.className="follow";
-let followList=readData("instaraFollows",[]);
-const isFollowing=followList.includes(p.user);
-follow.textContent=isFollowing?"دنبال می‌کنید":"دنبال کردن";
-if(isFollowing)follow.classList.add("following");
-follow.onclick=()=>{
-let list=readData("instaraFollows",[]);
-list=list.includes(p.user)?list.filter(x=>x!==p.user):[...list,p.user];
-saveData("instaraFollows",list);
-render();
-};
-row.append(avatar,name,follow);
-
-const photo=document.createElement("img");
-photo.className="postimg";
-photo.src=p.image;
-photo.alt=p.caption||"پست";
-photo.loading="lazy";
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const like=document.createElement("button");
-like.className="action";
-const liked=likes.includes(p.id);
-like.textContent=liked?"♥":"♡";
-if(liked)like.classList.add("active");
-like.onclick=()=>{
-let list=readData("instaraLikes",[]);
-list=list.includes(p.id)?list.filter(x=>x!==p.id):[...list,p.id];
-saveData("instaraLikes",list);
-render();
-};
-
-const likeCount=document.createElement("span");
-likeCount.className="count";
-likeCount.textContent=liked?"۱ پسند":"پسند";
-
-const commentButton=document.createElement("button");
-commentButton.className="action";
-commentButton.textContent="💬";
-commentButton.onclick=()=>{
-const input=card.querySelector(".comment-input");
-input.focus();
-};
-
-const share=document.createElement("button");
-share.className="action";
-share.textContent="➤";
-share.onclick=async()=>{
-const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"profile.html?user="+encodeURIComponent(p.user);
-try{
-if(navigator.share)await navigator.share({title:"پست اینستارا",text:p.caption,url:url});
-else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert("لینک کپی شد");}
-else prompt("لینک پست:",url);
-}catch(e){}
-};
-
-const save=document.createElement("button");
-save.className="action";
-const isSaved=saved.includes(p.id);
-save.textContent=isSaved?"🔖":"♧";
-if(isSaved)save.classList.add("active");
-save.onclick=()=>{
-let list=readData("instaraSaved",[]);
-list=list.includes(p.id)?list.filter(x=>x!==p.id):[...list,p.id];
-saveData("instaraSaved",list);
-render();
-};
-
-actions.append(like,likeCount,commentButton,share,save);
-
-const caption=document.createElement("div");
-caption.className="caption";
-caption.textContent=p.name+"  "+p.caption;
-
-const commentArea=document.createElement("div");
-commentArea.className="comments";
-const commentList=document.createElement("div");
-commentList.className="comment-list";
-const postComments=Array.isArray(comments[p.id])?comments[p.id]:[];
-commentList.textContent=postComments.map(c=>c.name+": "+c.text).join("  |  ");
-const form=document.createElement("form");
-form.className="comment-form";
-const input=document.createElement("input");
-input.className="comment-input";
-input.placeholder="نوشتن نظر...";
-const submit=document.createElement("button");
-submit.type="submit";
-submit.textContent="ارسال";
-form.append(input,submit);
-form.onsubmit=e=>{
-e.preventDefault();
-const text=input.value.trim();
-if(!text)return;
-let all=readData("instaraComments",{});
-if(!Array.isArray(all[p.id]))all[p.id]=[];
-all[p.id].push({name:currentUser(),text:text});
-saveData("instaraComments",all);
-render();
-};
-commentArea.append(commentList,form);
-
-card.append(row,photo,actions,caption,commentArea);
-feed.appendChild(card);
-});
+function openPost(id){
+ let post=getPosts().find(p=>String(p.id)===String(id));
+ if(!post)return;
+ currentPost=post;
+ let user=getUser(post.user);
+ let likes=getLikes();
+ let saved=getSaved();
+ let comments=read("instaraComments",{});
+ let list=comments[post.id]||[];
+ let modal=document.getElementById("modal");
+ modal.innerHTML=`
+ <div class="modalhead">
+ <img class="avatar" src="${user.avatar}">
+ <span class="username" onclick="location.href='profile.html?user=${encodeURIComponent(user.id)}'">${user.name}</span>
+ <button class="follow" onclick="toggleFollow('${user.id}')">${isFollowing(user.id)?"دنبال می‌کنید":"دنبال کردن"}</button>
+ </div>
+ <img src="${post.image||""}" alt="تصویر پست">
+ <div class="actions">
+ <button onclick="toggleLike('${post.id}')">${likes.includes(post.id)?"❤️":"♡"}</button>
+ <button onclick="document.getElementById('commentInput').focus()">♧</button>
+ <button onclick="sharePost('${post.id}')">➤</button>
+ <button class="save" onclick="toggleSave('${post.id}')">${saved.includes(post.id)?"🔖":"♧"}</button>
+ </div>
+ <div class="info"><b>${user.name}</b> ${escapeHTML(post.caption||"")}<br><br>${likes.includes(post.id)?"شما این پست را پسندیدید":"پسندیدن این پست"}</div>
+ <div class="comments">${list.map(c=>"<p><b>"+escapeHTML(c.user)+"</b> "+escapeHTML(c.text)+"</p>").join("")}</div>
+ <div class="commentarea">
+ <input id="commentInput" placeholder="افزودن دیدگاه..." onkeydown="if(event.key==='Enter')addComment('${post.id}')">
+ <button onclick="addComment('${post.id}')">ارسال</button>
+ </div>`;
+ document.getElementById("overlay").style.display="flex";
 }
-
-if(shown===0){
-feed.innerHTML='<div class="empty">نتیجه‌ای پیدا نشد</div>';
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+function addComment(id){
+ let input=document.getElementById("commentInput");
+ let value=input.value.trim();
+ if(!value)return;
+ let comments=read("instaraComments",{});
+ if(!comments[id])comments[id]=[];
+ comments[id].push({user:"شما",text:value});
+ write("instaraComments",comments);
+ openPost(id);
 }
-
-search.addEventListener("input",render);
-document.querySelectorAll(".tabs button").forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-type=button.dataset.type;
+function sharePost(id){
+ let url=location.origin+location.pathname+"?post="+encodeURIComponent(id);
+ if(navigator.share){
+  navigator.share({title:"پست در INSTARA",url:url}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(url).then(()=>alert("لینک پست کپی شد")).catch(()=>alert(url));
+ }else{
+  prompt("لینک پست را کپی کن:",url);
+ }
+}
+function closeModal(){
+ document.getElementById("overlay").style.display="none";
+ currentPost=null;
+}
+function closeOutside(e){
+ if(e.target.id==="overlay")closeModal();
+}
 render();
-};
-});
-render();
+let postParam=new URLSearchParams(location.search).get("post");
+if(postParam)openPost(postParam);
 </script>
 </body>
 </html>
