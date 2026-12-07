@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f5f8;
+  color: #202331;
+  font-family: Tahoma, Arial, sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+header {
+  background: #17152d;
+  color: white;
+  padding: 25px 18px;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+main {
+  padding: 20px;
+}
+
+h1 {
+  color: #6b4de6;
+}
+
+p {
+  line-height: 2;
+}
