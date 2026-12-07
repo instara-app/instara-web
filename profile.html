@@ -22,7 +22,7 @@ button{border:0;border-radius:8px;padding:10px 15px;background:#1685ed;color:whi
 .info{text-align:center;color:#777;font-size:13px}
 .section-title{padding:15px 5px;border-top:1px solid #eee;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
 .empty{text-align:center;color:#888;padding:35px 5px;font-size:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:15px}
 nav a{color:#333;text-decoration:none}
@@ -35,81 +35,98 @@ nav a{color:#333;text-decoration:none}
 <img id="avatar" class="avatar" src="https://i.pravatar.cc/200?img=12">
 <div class="name" id="name">کاربر اینستارا</div>
 <button id="edit" onclick="editName()">ویرایش نام</button>
-<button onclick="document.getElementById('photo').click()">تغییر عکس</button>
+<button id="photoButton" onclick="document.getElementById('photo').click()">تغییر عکس</button>
 <input id="photo" type="file" accept="image/*" hidden onchange="changePhoto(event)">
 </div>
-
 <div class="stats">
 <div class="stat"><strong id="posts">0</strong><span>پست‌ها</span></div>
 <div class="stat"><strong id="followers">0</strong><span>دنبال‌کنندگان</span></div>
 <div class="stat"><strong id="following">0</strong><span>دنبال‌شوندگان</span></div>
 </div>
-
-<p class="info">پروفایل شخصی شما در اینستارا</p>
-
-<div class="section-title">پست‌های من　▦</div>
+<p class="info" id="info">پروفایل شخصی شما در اینستارا</p>
+<div class="section-title">پست‌ها　▦</div>
 <div class="grid" id="postGrid"></div>
-<div class="empty" id="empty">هنوز پستی منتشر نکرده‌اید.</div>
+<div class="empty" id="empty">هنوز پستی منتشر نشده است.</div>
 </main>
-
 <nav>
 <a href="index.html">⌂ خانه</a>
 <a href="post.html">＋ انتشار</a>
 <a href="profile.html">♙ پروفایل</a>
 </nav>
+</body>
 
 <script>
-const user=JSON.parse(localStorage.getItem('instaraCurrentUser')||'null');
-if(user && user.name) document.getElementById('name').textContent=user.name;
+const people={
+ maryam:{name:"مریم",photo:"https://i.pravatar.cc/200?img=5",post:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"},
+ ali:{name:"علی",photo:"https://i.pravatar.cc/200?img=8",post:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"},
+ sara:{name:"سارا",photo:"https://i.pravatar.cc/200?img=15",post:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800"},
+ reza:{name:"رضا",photo:"https://i.pravatar.cc/200?img=20",post:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"}
+};
+
+const params=new URLSearchParams(location.search);
+const requested=params.get("user");
+const person=people[requested];
+
+let current={};
+try{
+ const raw=JSON.parse(localStorage.getItem("instaraCurrentUser")||"null");
+ if(raw && typeof raw==="object") current=raw;
+}catch(e){}
+
+const name=document.getElementById("name");
+const avatar=document.getElementById("avatar");
+const grid=document.getElementById("postGrid");
+const empty=document.getElementById("empty");
+
+if(person){
+ name.textContent=person.name;
+ avatar.src=localStorage.getItem("instaraProfilePhoto:"+requested)||person.photo;
+ document.getElementById("edit").style.display="none";
+ document.getElementById("photoButton").style.display="none";
+ document.getElementById("info").textContent="نمایه "+person.name+" در اینستارا";
+
+ const img=document.createElement("img");
+ img.src=person.post;
+ grid.appendChild(img);
+ document.getElementById("posts").textContent="1";
+ empty.style.display="none";
+}else{
+ name.textContent=current.name||"کاربر اینستارا";
+ const saved=localStorage.getItem("instaraProfilePhoto");
+ if(saved) avatar.src=saved;
+
+ const posts=JSON.parse(localStorage.getItem("instaraPosts")||"[]");
+ document.getElementById("posts").textContent=posts.length;
+
+ posts.forEach(post=>{
+  const img=document.createElement("img");
+  img.src=post.image||post.photo||post.url||"";
+  if(img.src) grid.appendChild(img);
+ });
+ if(grid.children.length) empty.style.display="none";
+
+ const follows=JSON.parse(localStorage.getItem("instaraFollows")||"[]");
+ document.getElementById("following").textContent=follows.length;
+}
 
 function editName(){
-let old=document.getElementById('name').textContent;
-let value=prompt('نام جدید را وارد کنید:',old);
-if(value && value.trim()){
-document.getElementById('name').textContent=value.trim();
-let current=JSON.parse(localStorage.getItem('instaraCurrentUser')||'{}');
-current.name=value.trim();
-localStorage.setItem('instaraCurrentUser',JSON.stringify(current));
-}
+ const value=prompt("نام جدید را وارد کنید:",name.textContent);
+ if(value&&value.trim()){
+  name.textContent=value.trim();
+  current.name=value.trim();
+  localStorage.setItem("instaraCurrentUser",JSON.stringify(current));
+ }
 }
 
 function changePhoto(event){
-const file=event.target.files[0];
-if(file){
-const reader=new FileReader();
-reader.onload=function(){
-document.getElementById('avatar').src=reader.result;
-localStorage.setItem('instaraProfilePhoto',reader.result);
-};
-reader.readAsDataURL(file);
-}
-}
-
-const savedPhoto=localStorage.getItem('instaraProfilePhoto');
-if(savedPhoto) document.getElementById('avatar').src=savedPhoto;
-
-const follows=JSON.parse(localStorage.getItem('instaraFollows')||'[]');
-document.getElementById('following').textContent=follows.length;
-
-const posts=JSON.parse(localStorage.getItem('instaraPosts')||'[]');
-document.getElementById('posts').textContent=posts.length;
-
-const grid=document.getElementById('postGrid');
-const empty=document.getElementById('empty');
-document.getElementById('followers').textContent='0';
-
-posts.forEach(post=>{
-const img=document.createElement('img');
-img.src=post.image || post.photo || post.url || '';
-img.alt=post.caption || 'پست من';
-if(img.src){
-grid.appendChild(img);
-}
-});
-
-if(grid.children.length>0){
-empty.style.display='none';
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(){
+  avatar.src=reader.result;
+  localStorage.setItem("instaraProfilePhoto",reader.result);
+ };
+ reader.readAsDataURL(file);
 }
 </script>
-</body>
 </html>
