@@ -40,7 +40,7 @@ button{border:0;border-radius:7px;padding:10px 18px;font-family:inherit;font-siz
 
 <main>
 <section class="top">
-<img id="avatar" class="avatar" src="https://i.pravatar.cc/200?img=5">
+<img id="avatar" class="avatar" src="https://i.pravatar.cc/200?img=5" alt="عکس پروفایل">
 <div>
 <div id="name" class="name">کاربر اینستارا</div>
 <div class="stats">
@@ -52,13 +52,11 @@ button{border:0;border-radius:7px;padding:10px 18px;font-family:inherit;font-siz
 </section>
 
 <div id="bio" class="bio">به صفحه من در اینستارا خوش آمدید 🌹</div>
-
 <div class="actions">
 <button id="followBtn" class="follow" style="display:none">دنبال کردن</button>
 <button id="editBtn" class="edit" style="display:none">ویرایش نمایه</button>
 </div>
 <div id="message"></div>
-
 <div class="posts-title">پست‌ها</div>
 <div id="postGrid" class="grid"></div>
 </main>
@@ -66,85 +64,107 @@ button{border:0;border-radius:7px;padding:10px 18px;font-family:inherit;font-siz
 <script>
 (function(){
 const samples={
- maryam:{name:"مریم",avatar:"https://i.pravatar.cc/200?img=5",image:"https://images.unsplash.com/photo-1490750967866-88aa4486a946?w=800"},
- ali:{name:"علی",avatar:"https://i.pravatar.cc/200?img=8",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"},
- sara:{name:"سارا",avatar:"https://i.pravatar.cc/200?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800"},
- reza:{name:"رضا",avatar:"https://i.pravatar.cc/200?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"}
+maryam:{name:"مریم",avatar:"https://i.pravatar.cc/200?img=5",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"},
+ali:{name:"علی",avatar:"https://i.pravatar.cc/200?img=8",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"},
+sara:{name:"سارا",avatar:"https://i.pravatar.cc/200?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800"},
+reza:{name:"رضا",avatar:"https://i.pravatar.cc/200?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"}
 };
+
+function read(key,fallback){
+try{
+const value=JSON.parse(localStorage.getItem(key));
+return value===null?fallback:value;
+}catch(e){return fallback;}
+}
+function write(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
 
 const params=new URLSearchParams(location.search);
 const requested=(params.get("user")||"").trim().toLowerCase();
-let current={};
-try{current=JSON.parse(localStorage.getItem("instaraCurrentUser")||"{}")||{};}catch(e){}
-const myName=current.name||"کاربر اینستارا";
-const myId=String(current.username||current.email||current.name||"me").toLowerCase();
-const isOwn=!requested||requested==="me"||requested===myId;
-const person=isOwn?{name:myName,avatar:localStorage.getItem("instaraProfilePhoto")||"https://i.pravatar.cc/200?img=12"}:(samples[requested]||{name:"کاربر اینستارا",avatar:"https://i.pravatar.cc/200?img=12"});
-
-function read(key,fallback){
- try{const x=JSON.parse(localStorage.getItem(key));return x===null?fallback:x;}catch(e){return fallback;}
+const rawCurrent=localStorage.getItem("instaraCurrentUser")||"me";
+const myId=String(rawCurrent).toLowerCase();
+let currentName=rawCurrent;
+try{
+const parsed=JSON.parse(rawCurrent);
+if(parsed&&typeof parsed==="object"){
+currentName=parsed.name||parsed.username||parsed.email||"کاربر اینستارا";
 }
-function write(key,value){localStorage.setItem(key,JSON.stringify(value));}
+}catch(e){}
+
+const isOwn=!requested||requested==="me"||requested===myId;
+const targetId=isOwn?myId:requested;
+const person=isOwn?{
+name:currentName,
+avatar:localStorage.getItem("instaraProfilePhoto")||"https://i.pravatar.cc/200?img=12"
+}:(samples[requested]||{
+name:"کاربر اینستارا",
+avatar:"https://i.pravatar.cc/200?img=12"
+});
 
 let follows=read("instaraFollows",[]);
-if(!Array.isArray(follows)){
- follows=Object.keys(follows).filter(k=>follows[k]);
-}
+if(!Array.isArray(follows))follows=[];
 let followersData=read("instaraFollowers",{});
 if(!followersData||Array.isArray(followersData)||typeof followersData!=="object")followersData={};
 
-const targetId=requested||myId;
 const followBtn=document.getElementById("followBtn");
 const editBtn=document.getElementById("editBtn");
 
 document.getElementById("name").textContent=person.name;
 document.getElementById("avatar").src=person.avatar;
-document.getElementById("bio").textContent=isOwn?"به صفحه من در اینستارا خوش آمدید 🌹":"صفحه رسمی "+person.name+" در اینستارا 🌹";
+document.getElementById("bio").textContent=isOwn?
+"به صفحه من در اینستارا خوش آمدید 🌹":
+"صفحه "+person.name+" در اینستارا 🌹";
 
 if(isOwn){
- editBtn.style.display="block";
- editBtn.onclick=function(){
-  const n=prompt("نام نمایشی خود را وارد کنید:",myName);
-  if(n&&n.trim()){
-   current.name=n.trim();
-   localStorage.setItem("instaraCurrentUser",JSON.stringify(current));
-   document.getElementById("name").textContent=n.trim();
-  }
- };
-}else{
- followBtn.style.display="block";
+editBtn.style.display="block";
+editBtn.onclick=function(){
+const newName=prompt("نام نمایشی خود را وارد کنید:",person.name);
+if(newName&&newName.trim()){
+document.getElementById("name").textContent=newName.trim();
+document.getElementById("bio").textContent="به صفحه من در اینستارا خوش آمدید 🌹";
+try{
+const parsed=JSON.parse(rawCurrent);
+if(parsed&&typeof parsed==="object"){
+parsed.name=newName.trim();
+localStorage.setItem("instaraCurrentUser",JSON.stringify(parsed));
 }
-
-function updateFollowButton(){
- const active=follows.includes(targetId);
- followBtn.textContent=active?"دنبال می‌کنید":"دنبال کردن";
- followBtn.classList.toggle("active",active);
+}catch(e){}
+}
+};
+}else{
+followBtn.style.display="block";
 }
 
 function updateCounts(){
- const myFollowers=Array.isArray(followersData[myId])?followersData[myId]:[];
- const targetFollowers=Array.isArray(followersData[targetId])?followersData[targetId]:[];
- document.getElementById("followers").textContent=isOwn?myFollowers.length:targetFollowers.length;
- document.getElementById("following").textContent=isOwn?follows.length:0;
+const targetFollowers=Array.isArray(followersData[targetId])?followersData[targetId]:[];
+document.getElementById("followers").textContent=targetFollowers.length;
+document.getElementById("following").textContent=isOwn?follows.length:0;
+}
+
+function updateFollowButton(){
+const active=follows.includes(targetId);
+followBtn.textContent=active?"دنبال می‌کنید":"دنبال کردن";
+followBtn.classList.toggle("active",active);
 }
 
 followBtn.onclick=function(){
- if(!targetId||targetId===myId)return;
- const active=follows.includes(targetId);
- let list=Array.isArray(followersData[targetId])?followersData[targetId]:[];
- if(active){
-  follows=follows.filter(x=>x!==targetId);
-  list=list.filter(x=>x!==myId);
- }else{
-  if(!follows.includes(targetId))follows.push(targetId);
-  if(!list.includes(myId))list.push(myId);
- }
- followersData[targetId]=list;
- write("instaraFollows",follows);
- write("instaraFollowers",followersData);
- updateFollowButton();
- updateCounts();
- document.getElementById("message").textContent=active?"دنبال کردن لغو شد":"با موفقیت دنبال کردید";
+if(!targetId||targetId===myId)return;
+let list=Array.isArray(followersData[targetId])?followersData[targetId]:[];
+if(follows.includes(targetId)){
+follows=follows.filter(x=>x!==targetId);
+list=list.filter(x=>x!==myId);
+document.getElementById("message").textContent="دنبال کردن لغو شد";
+}else{
+follows.push(targetId);
+if(!list.includes(myId))list.push(myId);
+document.getElementById("message").textContent="با موفقیت دنبال کردید";
+}
+followersData[targetId]=list;
+write("instaraFollows",follows);
+write("instaraFollowers",followersData);
+updateFollowButton();
+updateCounts();
 };
 
 let posts=read("instaraPosts",[]);
@@ -154,26 +174,30 @@ if(!Array.isArray(ownPosts))ownPosts=[];
 
 let visiblePosts=[];
 if(isOwn){
- visiblePosts=posts.filter(p=>String(p.user||"").toLowerCase()===myId||String(p.user||"").toLowerCase()==="me").concat(ownPosts);
+visiblePosts=posts.filter(p=>{
+const id=String(p.user||"").toLowerCase();
+return id===myId||id==="me";
+}).concat(ownPosts);
 }else{
- visiblePosts=posts.filter(p=>String(p.user||"").toLowerCase()===requested);
- if(visiblePosts.length===0&&samples[requested]){
-  visiblePosts=[{image:person.image,caption:"به اینستارا خوش آمدید"}];
- }
+visiblePosts=posts.filter(p=>String(p.user||"").toLowerCase()===requested);
+if(visiblePosts.length===0&&samples[requested]){
+visiblePosts=[{image:person.image,caption:"به اینستارا خوش آمدید"}];
+}
 }
 
 document.getElementById("postCount").textContent=visiblePosts.length;
 const grid=document.getElementById("postGrid");
 if(visiblePosts.length===0){
- grid.innerHTML='<div class="empty">هنوز پستی منتشر نشده است</div>';
+grid.innerHTML='<div class="empty">هنوز پستی منتشر نشده است</div>';
 }else{
- visiblePosts.forEach(p=>{
-  const img=document.createElement("img");
-  img.src=p.image||p.photo||"";
-  img.alt=p.caption||"پست";
-  grid.appendChild(img);
- });
+visiblePosts.forEach(p=>{
+const img=document.createElement("img");
+img.src=p.image||p.photo||p.url||"";
+img.alt=p.caption||"پست";
+grid.appendChild(img);
+});
 }
+
 updateFollowButton();
 updateCounts();
 })();
