@@ -12,9 +12,9 @@ header{background:white;border-bottom:1px solid #ddd;padding:16px;text-align:cen
 main{max-width:500px;margin:auto;padding:12px}
 .stories{display:flex;gap:14px;overflow:auto;background:white;padding:14px;border:1px solid #eee;border-radius:12px;margin-bottom:16px}
 .story{text-align:center;min-width:65px;font-size:12px}
-.story img{width:55px;height:55px;border-radius:50%;border:3px solid #d62976;object-fit:cover;cursor:pointer}
-.story a{color:#222;text-decoration:none;display:block}
-.story-name{margin-top:5px;cursor:pointer}
+.story-avatar{width:55px;height:55px;border-radius:50%;border:3px solid #d62976;object-fit:cover;cursor:pointer;display:block}
+.story-name{margin-top:6px;cursor:pointer}
+.story-name:hover{color:#c13584}
 .post{background:white;border:1px solid #ddd;border-radius:12px;margin-bottom:20px;overflow:hidden}
 .user{display:flex;align-items:center;gap:10px;padding:12px}
 .user a{display:flex;align-items:center;gap:10px;color:#222;text-decoration:none}
@@ -43,10 +43,10 @@ main{max-width:500px;margin:auto;padding:12px}
 </main>
 
 <div class="story-view" id="storyView">
-<button class="close" onclick="closeStory()">✕ بستن</button>
+<button class="close" id="closeStory">✕ بستن</button>
 <strong id="storyName"></strong>
-<img id="storyImage" src="">
-<button id="storyProfile">مشاهده پروفایل</button>
+<img id="storyImage" src="" alt="استوری">
+<button id="storyProfile">مشاهده نمایه</button>
 </div>
 
 <script>
@@ -77,13 +77,15 @@ let saved=JSON.parse(localStorage.getItem("instaraSaved")||"[]");
 let comments=JSON.parse(localStorage.getItem("instaraComments")||"{}");
 
 function openProfile(username){
-location.href="./profile.html?user="+encodeURIComponent(username);
+window.location.href="./profile.html?user="+encodeURIComponent(username);
 }
 
 function openStory(person){
 document.getElementById("storyName").textContent=person.name;
 document.getElementById("storyImage").src=person.image;
-document.getElementById("storyProfile").onclick=()=>openProfile(person.user);
+document.getElementById("storyProfile").onclick=function(){
+openProfile(person.user);
+};
 document.getElementById("storyView").style.display="flex";
 }
 
@@ -91,6 +93,8 @@ function closeStory(){
 document.getElementById("storyView").style.display="none";
 document.getElementById("storyImage").src="";
 }
+
+document.getElementById("closeStory").addEventListener("click",closeStory);
 
 function renderStories(){
 const box=document.getElementById("stories");
@@ -108,14 +112,23 @@ const item=document.createElement("div");
 item.className="story";
 
 const img=document.createElement("img");
+img.className="story-avatar";
 img.src=person.avatar;
-img.alt=person.name;
-img.onclick=()=>openStory(person);
+img.alt="استوری "+person.name;
+img.addEventListener("click",function(e){
+e.preventDefault();
+e.stopPropagation();
+openStory(person);
+});
 
 const name=document.createElement("div");
 name.className="story-name";
 name.textContent=person.name;
-name.onclick=()=>openProfile(person.user);
+name.addEventListener("click",function(e){
+e.preventDefault();
+e.stopPropagation();
+openProfile(person.user);
+});
 
 item.append(img,name);
 box.appendChild(item);
