@@ -7,37 +7,136 @@
 <title>INSTARA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fafafa;font-family:Arial,sans-serif}
-header{background:white;padding:16px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between}
-.logo{font-size:28px;font-weight:bold;color:#d62976}
-main{max-width:600px;margin:auto;padding:15px}
-h2{text-align:center}
-.stories{display:flex;gap:15px;overflow:auto;background:white;padding:15px}
-.story{text-align:center;min-width:65px;font-size:12px}
-.story img{width:60px;height:60px;border-radius:50%;border:3px solid #d62976;object-fit:cover}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:18px}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:15px;font-size:23px}
+body{margin:0;background:#fff;color:#222;font-family:Tahoma,Arial}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #eee;position:sticky;top:0;background:white;z-index:5}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+.headbtn{border:0;background:white;font-size:25px}
+main{max-width:500px;margin:auto;padding-bottom:70px}
+.stories{display:flex;gap:15px;overflow-x:auto;padding:14px;border-bottom:1px solid #eee}
+.story{min-width:65px;text-align:center;font-size:11px}
+.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);margin:auto auto 6px}
+.ring img{width:100%;height:100%;border-radius:50%;border:2px solid white;object-fit:cover}
+.post{border-bottom:8px solid #f5f5f5}
+.posthead{display:flex;align-items:center;gap:10px;padding:12px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);display:grid;place-items:center;color:white;font-weight:bold}
+.username{font-weight:bold;font-size:13px}
+.postimg{width:100%;display:block;max-height:600px;object-fit:cover;background:#f4f4f4}
+.actions{display:flex;align-items:center;gap:17px;padding:12px 14px;font-size:25px}
+.actions button{border:0;background:none;font-size:25px;padding:0}
+.actions .save{margin-right:auto}
+.liked{color:#ed315c}
+.caption{padding:0 14px 14px;font-size:13px;line-height:2}
+.comments{padding:0 14px 14px}
+.comments input{width:100%;border:0;border-top:1px solid #eee;padding:12px 0;outline:0;font:13px Tahoma}
+.comment-list{font-size:12px;line-height:2}
+.empty{text-align:center;padding:35px;color:#888}
+nav{position:fixed;bottom:0;left:0;right:0;height:57px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;font-size:24px;z-index:6}
+nav a{color:#222;text-decoration:none}
 </style>
 </head>
 <body>
-<header><strong class="logo">INSTARA</strong><span>♡　✉</span></header>
+<header>
+<button class="headbtn">＋</button>
+<div class="logo">INSTARA</div>
+<button class="headbtn">♡</button>
+</header>
+
 <main>
-<h2>به اینستارا خوش آمدید</h2>
 <div class="stories">
-<div class="story"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"><p>کاربر ۱</p></div>
-<div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"><p>کاربر ۲</p></div>
-<div class="story"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100"><p>کاربر ۳</p></div>
+<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=12"></div>داستان شما</div>
+<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=32"></div>سارا</div>
+<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=15"></div>علی</div>
+<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=45"></div>مریم</div>
+<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=22"></div>رضا</div>
+<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=5"></div>نگار</div>
 </div>
-<div class="grid">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400">
-<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400">
-<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400">
-<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400">
-<img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400">
-</div>
+
+<div id="feed"></div>
 </main>
-<nav><span>⌂</span><span>⌕</span><span>＋</span><span>♡</span><span>☻</span></nav>
+
+<nav>
+<a href="index.html">⌂</a>
+<a href="post.html">＋</a>
+<a href="profile.html">♙</a>
+<a href="login.html">♡</a>
+</nav>
+
+<script>
+const samples=[
+{user:'instara_style',image:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900',caption:'استایل امروز شما چطوره؟ ✨',id:'sample1'},
+{user:'travel_world',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900',caption:'گاهی باید سفر کرد و دنیا را دید 🌍',id:'sample2'},
+{user:'daily_life',image:'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=900',caption:'یک روز تازه و یک شروع تازه ☀️',id:'sample3'}
+];
+
+function getPosts(){
+ try{return JSON.parse(localStorage.getItem('instaraPosts')||'[]')}
+ catch(e){return []}
+}
+
+function render(){
+ const feed=document.getElementById('feed');
+ const userPosts=getPosts();
+ feed.innerHTML='';
+ const all=[
+ ...userPosts.map((p,i)=>({...p,user:'کاربر اینستارا',id:'user'+i})),
+ ...samples
+ ];
+ if(!all.length){
+ feed.innerHTML='<div class="empty">هنوز پستی وجود ندارد</div>';
+ return;
+ }
+ all.forEach((p,index)=>{
+ const post=document.createElement('article');
+ post.className='post';
+ const liked=JSON.parse(localStorage.getItem('instaraLikes')||'{}');
+ const saved=JSON.parse(localStorage.getItem('instaraSaved')||'{}');
+ post.innerHTML=`
+ <div class="posthead"><div class="avatar">I</div><div class="username">${p.user}</div></div>
+ <img class="postimg" src="${p.image}" alt="تصویر پست">
+ <div class="actions">
+ <button class="like ${liked[p.id]?'liked':''}" aria-label="لایک">♥</button>
+ <button class="commentbtn" aria-label="نظر">▢</button>
+ <button aria-label="اشتراک">➤</button>
+ <button class="save" aria-label="ذخیره">${saved[p.id]?'▣':'♧'}</button>
+ </div>
+ <div class="caption"><b>${liked[p.id]?'پسندیده شده':''}</b><br><b>${p.user}</b> ${p.caption||''}</div>
+ <div class="comments"><div class="comment-list"></div><input placeholder="نوشتن نظر..." aria-label="نوشتن نظر"></div>
+ `;
+ const like=post.querySelector('.like');
+ like.onclick=()=>{
+ let state=JSON.parse(localStorage.getItem('instaraLikes')||'{}');
+ state[p.id]=!state[p.id];
+ localStorage.setItem('instaraLikes',JSON.stringify(state));
+ render();
+ };
+ const save=post.querySelector('.save');
+ save.onclick=()=>{
+ let state=JSON.parse(localStorage.getItem('instaraSaved')||'{}');
+ state[p.id]=!state[p.id];
+ localStorage.setItem('instaraSaved',JSON.stringify(state));
+ render();
+ };
+ const input=post.querySelector('input');
+ const list=post.querySelector('.comment-list');
+ let comments=JSON.parse(localStorage.getItem('instaraComments')||'{}');
+ (comments[p.id]||[]).forEach(c=>{
+ const line=document.createElement('div');
+ line.textContent=c;
+ list.appendChild(line);
+ });
+ input.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&input.value.trim()){
+ let all=JSON.parse(localStorage.getItem('instaraComments')||'{}');
+ all[p.id]=all[p.id]||[];
+ all[p.id].push(input.value.trim());
+ localStorage.setItem('instaraComments',JSON.stringify(all));
+ render();
+ }
+ });
+ feed.appendChild(post);
+ });
+}
+render();
+</script>
 </body>
 </html>
