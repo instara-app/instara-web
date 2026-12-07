@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انتشار پست | INSTARA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;font-family:Tahoma,Arial;color:#222}
+header{background:#fff;padding:18px;text-align:center;font-size:25px;font-weight:bold;border-bottom:1px solid #ddd}
+main{max-width:520px;margin:20px auto;background:#fff;padding:18px;border-radius:14px}
+h2{font-size:20px}
+label{display:block;margin:15px 0 8px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font:inherit}
+textarea{height:110px;resize:vertical}
+#preview{width:100%;max-height:350px;object-fit:contain;margin-top:15px;border-radius:10px;display:none}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#d62976;color:white;font-size:16px;margin-top:15px}
+#message{text-align:center;color:green;margin-top:12px}
+a{display:block;text-align:center;margin-top:18px;color:#d62976;text-decoration:none}
+</style>
+</head>
+<body>
+<header>INSTARA</header>
+<main>
+<h2>ایجاد پست جدید</h2>
+<label>انتخاب عکس</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+<label>متن پست</label>
+<textarea id="caption" placeholder="چه چیزی می‌خواهید به اشتراک بگذارید؟"></textarea>
+<button onclick="publish()">انتشار پست</button>
+<p id="message"></p>
+<a href="index.html">بازگشت به صفحه اصلی</a>
+</main>
+<script>
+const photo=document.getElementById('photo');
+const preview=document.getElementById('preview');
+photo.addEventListener('change',()=>{
+ const file=photo.files[0];
+ if(file){
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
+});
+function publish(){
+ const file=photo.files[0];
+ const caption=document.getElementById('caption').value.trim();
+ if(!file){alert('لطفاً یک عکس انتخاب کنید');return;}
+ const reader=new FileReader();
+ reader.onload=function(){
+  let posts=JSON.parse(localStorage.getItem('instaraPosts')||'[]');
+  posts.unshift({image:reader.result,caption:caption,date:new Date().toISOString()});
+  localStorage.setItem('instaraPosts',JSON.stringify(posts));
+  document.getElementById('message').textContent='پست در همین دستگاه ذخیره شد.';
+  photo.value='';
+  document.getElementById('caption').value='';
+  preview.style.display='none';
+ };
+ reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
