@@ -3,140 +3,112 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INSTARA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSTARA | اینستارا</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#222;font-family:Tahoma,Arial}
-header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #eee;position:sticky;top:0;background:white;z-index:5}
-.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
-.headbtn{border:0;background:white;font-size:25px}
-main{max-width:500px;margin:auto;padding-bottom:70px}
-.stories{display:flex;gap:15px;overflow-x:auto;padding:14px;border-bottom:1px solid #eee}
-.story{min-width:65px;text-align:center;font-size:11px}
-.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);margin:auto auto 6px}
-.ring img{width:100%;height:100%;border-radius:50%;border:2px solid white;object-fit:cover}
-.post{border-bottom:8px solid #f5f5f5}
-.posthead{display:flex;align-items:center;gap:10px;padding:12px}
-.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);display:grid;place-items:center;color:white;font-weight:bold}
-.username{font-weight:bold;font-size:13px}
-.postimg{width:100%;display:block;max-height:600px;object-fit:cover;background:#f4f4f4}
-.actions{display:flex;align-items:center;gap:17px;padding:12px 14px;font-size:25px}
-.actions button{border:0;background:none;font-size:25px;padding:0}
-.actions .save{margin-right:auto}
-.liked{color:#ed315c}
-.caption{padding:0 14px 14px;font-size:13px;line-height:2}
-.comments{padding:0 14px 14px}
-.comments input{width:100%;border:0;border-top:1px solid #eee;padding:12px 0;outline:0;font:13px Tahoma}
-.comment-list{font-size:12px;line-height:2}
-.empty{text-align:center;padding:35px;color:#888}
-nav{position:fixed;bottom:0;left:0;right:0;height:57px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;font-size:24px;z-index:6}
-nav a{color:#222;text-decoration:none}
+body{margin:0;background:#f4f4f4;font-family:Tahoma,Arial;color:#222}
+header{background:white;padding:16px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold;color:#d62976}
+header a{color:#333;text-decoration:none;margin-right:12px;font-size:13px}
+.stories{display:flex;gap:14px;overflow:auto;background:white;padding:16px}
+.story{text-align:center;min-width:65px;font-size:12px}
+.story img{width:58px;height:58px;border-radius:50%;border:3px solid #d62976;padding:2px}
+main{max-width:520px;margin:18px auto;padding:0 10px}
+.post{background:white;border:1px solid #ddd;border-radius:12px;margin-bottom:20px;overflow:hidden}
+.posthead{display:flex;align-items:center;padding:12px;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%}
+.username{font-weight:bold;font-size:14px}
+.follow{margin-right:auto;background:#1685ed;color:white;border:0;border-radius:7px;padding:9px 14px;font-weight:bold;font-size:13px}
+.follow.active{background:#eee;color:#333}
+.postimg{width:100%;display:block;max-height:520px;object-fit:cover}
+.actions{padding:12px;font-size:23px}
+.caption{padding:0 13px 15px;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:14px}
+.bottom a{color:#333;text-decoration:none;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-<button class="headbtn">＋</button>
 <div class="logo">INSTARA</div>
-<button class="headbtn">♡</button>
+<nav>
+<a href="index.html">خانه</a>
+<a href="post.html">＋ انتشار</a>
+<a href="profile.html">پروفایل</a>
+</nav>
 </header>
 
-<main>
 <div class="stories">
-<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=12"></div>داستان شما</div>
-<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=32"></div>سارا</div>
-<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=15"></div>علی</div>
-<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=45"></div>مریم</div>
-<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=22"></div>رضا</div>
-<div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=5"></div>نگار</div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=12"><div>داستان شما</div></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=32"><div>مریم</div></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=15"><div>علی</div></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=47"><div>سارا</div></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=11"><div>رضا</div></div>
 </div>
 
-<div id="feed"></div>
+<main id="feed">
+<article class="post">
+<div class="posthead">
+<img class="avatar" src="https://i.pravatar.cc/100?img=12">
+<span class="username">instara_style</span>
+<button class="follow" onclick="toggleFollow(this,'instara_style')">دنبال کردن</button>
+</div>
+<img class="postimg" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900" alt="استایل">
+<div class="actions">♡　💬　↗</div>
+<div class="caption"><b>instara_style</b> استایل خاص، انتخاب خاص ✨</div>
+</article>
+
+<article class="post">
+<div class="posthead">
+<img class="avatar" src="https://i.pravatar.cc/100?img=32">
+<span class="username">travel_world</span>
+<button class="follow" onclick="toggleFollow(this,'travel_world')">دنبال کردن</button>
+</div>
+<img class="postimg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="طبیعت">
+<div class="actions">♡　💬　↗</div>
+<div class="caption"><b>travel_world</b> زیبایی‌های جهان 🌍</div>
+</article>
+
+<article class="post">
+<div class="posthead">
+<img class="avatar" src="https://i.pravatar.cc/100?img=15">
+<span class="username">daily_life</span>
+<button class="follow" onclick="toggleFollow(this,'daily_life')">دنبال کردن</button>
+</div>
+<img class="postimg" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900" alt="طبیعت">
+<div class="actions">♡　💬　↗</div>
+<div class="caption"><b>daily_life</b> هر روز یک شروع تازه 🌱</div>
+</article>
 </main>
 
-<nav>
-<a href="index.html">⌂</a>
-<a href="post.html">＋</a>
-<a href="profile.html">♙</a>
-<a href="login.html">♡</a>
-</nav>
+<div class="bottom">
+<a href="index.html">⌂ خانه</a>
+<a href="post.html">＋ انتشار</a>
+<a href="profile.html">♙ پروفایل</a>
+</div>
 
 <script>
-const samples=[
-{user:'instara_style',image:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900',caption:'استایل امروز شما چطوره؟ ✨',id:'sample1'},
-{user:'travel_world',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900',caption:'گاهی باید سفر کرد و دنیا را دید 🌍',id:'sample2'},
-{user:'daily_life',image:'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=900',caption:'یک روز تازه و یک شروع تازه ☀️',id:'sample3'}
-];
-
-function getPosts(){
- try{return JSON.parse(localStorage.getItem('instaraPosts')||'[]')}
- catch(e){return []}
+function toggleFollow(button, username){
+let follows=JSON.parse(localStorage.getItem('instaraFollows')||'[]');
+if(follows.includes(username)){
+follows=follows.filter(name=>name!==username);
+button.textContent='دنبال کردن';
+button.classList.remove('active');
+}else{
+follows.push(username);
+button.textContent='دنبال می‌کنی';
+button.classList.add('active');
 }
-
-function render(){
- const feed=document.getElementById('feed');
- const userPosts=getPosts();
- feed.innerHTML='';
- const all=[
- ...userPosts.map((p,i)=>({...p,user:'کاربر اینستارا',id:'user'+i})),
- ...samples
- ];
- if(!all.length){
- feed.innerHTML='<div class="empty">هنوز پستی وجود ندارد</div>';
- return;
- }
- all.forEach((p,index)=>{
- const post=document.createElement('article');
- post.className='post';
- const liked=JSON.parse(localStorage.getItem('instaraLikes')||'{}');
- const saved=JSON.parse(localStorage.getItem('instaraSaved')||'{}');
- post.innerHTML=`
- <div class="posthead"><div class="avatar">I</div><div class="username">${p.user}</div></div>
- <img class="postimg" src="${p.image}" alt="تصویر پست">
- <div class="actions">
- <button class="like ${liked[p.id]?'liked':''}" aria-label="لایک">♥</button>
- <button class="commentbtn" aria-label="نظر">▢</button>
- <button aria-label="اشتراک">➤</button>
- <button class="save" aria-label="ذخیره">${saved[p.id]?'▣':'♧'}</button>
- </div>
- <div class="caption"><b>${liked[p.id]?'پسندیده شده':''}</b><br><b>${p.user}</b> ${p.caption||''}</div>
- <div class="comments"><div class="comment-list"></div><input placeholder="نوشتن نظر..." aria-label="نوشتن نظر"></div>
- `;
- const like=post.querySelector('.like');
- like.onclick=()=>{
- let state=JSON.parse(localStorage.getItem('instaraLikes')||'{}');
- state[p.id]=!state[p.id];
- localStorage.setItem('instaraLikes',JSON.stringify(state));
- render();
- };
- const save=post.querySelector('.save');
- save.onclick=()=>{
- let state=JSON.parse(localStorage.getItem('instaraSaved')||'{}');
- state[p.id]=!state[p.id];
- localStorage.setItem('instaraSaved',JSON.stringify(state));
- render();
- };
- const input=post.querySelector('input');
- const list=post.querySelector('.comment-list');
- let comments=JSON.parse(localStorage.getItem('instaraComments')||'{}');
- (comments[p.id]||[]).forEach(c=>{
- const line=document.createElement('div');
- line.textContent=c;
- list.appendChild(line);
- });
- input.addEventListener('keydown',e=>{
- if(e.key==='Enter'&&input.value.trim()){
- let all=JSON.parse(localStorage.getItem('instaraComments')||'{}');
- all[p.id]=all[p.id]||[];
- all[p.id].push(input.value.trim());
- localStorage.setItem('instaraComments',JSON.stringify(all));
- render();
- }
- });
- feed.appendChild(post);
- });
+localStorage.setItem('instaraFollows',JSON.stringify(follows));
 }
-render();
+document.querySelectorAll('.follow').forEach(button=>{
+let name=button.getAttribute('onclick').match(/'([^']+)'/)[1];
+let follows=JSON.parse(localStorage.getItem('instaraFollows')||'[]');
+if(follows.includes(name)){
+button.textContent='دنبال می‌کنی';
+button.classList.add('active');
+}
+});
 </script>
 </body>
 </html>
