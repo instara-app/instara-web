@@ -7,120 +7,175 @@
 <title>پروفایل | INSTARA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f5f5;font-family:Tahoma,Arial;color:#222;padding-bottom:65px}
-header{background:white;padding:16px;text-align:center;border-bottom:1px solid #ddd}
-.logo{font-size:27px;color:#d62976;font-weight:bold}
-main{max-width:520px;margin:18px auto;background:white;padding:18px;border-radius:12px}
-.top{text-align:center}
-.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #d62976}
-.name{font-size:20px;font-weight:bold;margin:12px}
-button{border:0;border-radius:8px;padding:10px 15px;background:#1685ed;color:white;font-size:13px;margin:5px}
-#edit{background:#eee;color:#222}
-.stats{display:flex;justify-content:space-around;text-align:center;margin:25px 0}
-.stat strong{display:block;font-size:21px}
-.stat span{font-size:13px;color:#666}
-.info{text-align:center;color:#777;font-size:13px}
-.section-title{padding:15px 5px;border-top:1px solid #eee;font-weight:bold}
+body{margin:0;background:#f5f5f5;font-family:Tahoma,Arial;color:#222}
+header{height:58px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+header strong{font-size:21px}
+header a{color:#222;text-decoration:none;font-size:14px}
+main{max-width:650px;margin:18px auto;background:#fff;min-height:90vh;padding:18px}
+.top{display:flex;align-items:center;gap:22px}
+.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #ddd}
+.name{font-size:19px;font-weight:bold;margin-bottom:12px}
+.stats{display:flex;gap:22px;font-size:13px}
+.stats b{display:block;text-align:center;font-size:17px;margin-bottom:4px}
+.bio{margin:20px 0;font-size:14px;line-height:2}
+.actions{display:flex;gap:8px;margin:15px 0}
+button{border:0;border-radius:7px;padding:10px 18px;font-family:inherit;font-size:14px;cursor:pointer}
+.follow{background:#1877f2;color:#fff;flex:1}
+.follow.active{background:#eee;color:#222;border:1px solid #ddd}
+.edit{background:#eee;color:#222;flex:1}
+.posts-title{border-top:1px solid #eee;padding:17px 0;text-align:center;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover}
-.empty{text-align:center;color:#888;padding:35px 5px;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:15px}
-nav a{color:#333;text-decoration:none}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.empty{grid-column:1/4;text-align:center;color:#888;padding:35px 5px;font-size:14px}
+#message{font-size:12px;color:#777;margin-top:8px}
+@media(max-width:500px){main{margin:0;padding:16px}.avatar{width:78px;height:78px}.stats{gap:14px}.name{font-size:17px}}
 </style>
 </head>
 <body>
-<header><div class="logo">INSTARA</div></header>
+<header>
+<a href="./index.html">← بازگشت</a>
+<strong>INSTARA</strong>
+<span></span>
+</header>
+
 <main>
-<div class="top">
-<img id="avatar" class="avatar" src="https://i.pravatar.cc/200?img=12">
-<div class="name" id="name">کاربر اینستارا</div>
-<button id="edit" onclick="editName()">ویرایش نام</button>
-<button id="photoButton" onclick="document.getElementById('photo').click()">تغییر عکس</button>
-<input id="photo" type="file" accept="image/*" hidden onchange="changePhoto(event)">
-</div>
+<section class="top">
+<img id="avatar" class="avatar" src="https://i.pravatar.cc/200?img=5">
+<div>
+<div id="name" class="name">کاربر اینستارا</div>
 <div class="stats">
-<div class="stat"><strong id="posts">0</strong><span>پست‌ها</span></div>
-<div class="stat"><strong id="followers">0</strong><span>دنبال‌کنندگان</span></div>
-<div class="stat"><strong id="following">0</strong><span>دنبال‌شوندگان</span></div>
+<div><b id="postCount">0</b>پست</div>
+<div><b id="followers">0</b>دنبال‌کننده</div>
+<div><b id="following">0</b>دنبال‌شونده</div>
 </div>
-<p class="info" id="info">پروفایل شخصی شما در اینستارا</p>
-<div class="section-title">پست‌ها　▦</div>
-<div class="grid" id="postGrid"></div>
-<div class="empty" id="empty">هنوز پستی منتشر نشده است.</div>
+</div>
+</section>
+
+<div id="bio" class="bio">به صفحه من در اینستارا خوش آمدید 🌹</div>
+
+<div class="actions">
+<button id="followBtn" class="follow" style="display:none">دنبال کردن</button>
+<button id="editBtn" class="edit" style="display:none">ویرایش نمایه</button>
+</div>
+<div id="message"></div>
+
+<div class="posts-title">پست‌ها</div>
+<div id="postGrid" class="grid"></div>
 </main>
-<nav>
-<a href="index.html">⌂ خانه</a>
-<a href="post.html">＋ انتشار</a>
-<a href="profile.html">♙ پروفایل</a>
-</nav>
+
 <script>
 (function(){
-const people={
- maryam:{name:"مریم",photo:"https://i.pravatar.cc/200?img=5",post:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"},
- ali:{name:"علی",photo:"https://i.pravatar.cc/200?img=8",post:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"},
- sara:{name:"سارا",photo:"https://i.pravatar.cc/200?img=15",post:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800"},
- reza:{name:"رضا",photo:"https://i.pravatar.cc/200?img=20",post:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"}
+const samples={
+ maryam:{name:"مریم",avatar:"https://i.pravatar.cc/200?img=5",image:"https://images.unsplash.com/photo-1490750967866-88aa4486a946?w=800"},
+ ali:{name:"علی",avatar:"https://i.pravatar.cc/200?img=8",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"},
+ sara:{name:"سارا",avatar:"https://i.pravatar.cc/200?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800"},
+ reza:{name:"رضا",avatar:"https://i.pravatar.cc/200?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"}
 };
-const params=new URLSearchParams(window.location.search);
+
+const params=new URLSearchParams(location.search);
 const requested=(params.get("user")||"").trim().toLowerCase();
-const person=people[requested];
-const name=document.getElementById("name");
-const avatar=document.getElementById("avatar");
-const grid=document.getElementById("postGrid");
-const empty=document.getElementById("empty");
 let current={};
-try{
- const raw=JSON.parse(localStorage.getItem("instaraCurrentUser")||"null");
- if(raw&&typeof raw==="object") current=raw;
-}catch(e){}
-if(person){
- name.textContent=person.name;
- avatar.src=localStorage.getItem("instaraProfilePhoto:"+requested)||person.photo;
- document.getElementById("edit").hidden=true;
- document.getElementById("photoButton").hidden=true;
- document.getElementById("info").textContent="نمایه "+person.name+" در اینستارا";
- const img=document.createElement("img");
- img.src=person.post;
- img.alt="پست "+person.name;
- grid.appendChild(img);
- document.getElementById("posts").textContent="1";
- empty.hidden=true;
+try{current=JSON.parse(localStorage.getItem("instaraCurrentUser")||"{}")||{};}catch(e){}
+const myName=current.name||"کاربر اینستارا";
+const myId=String(current.username||current.email||current.name||"me").toLowerCase();
+const isOwn=!requested||requested==="me"||requested===myId;
+const person=isOwn?{name:myName,avatar:localStorage.getItem("instaraProfilePhoto")||"https://i.pravatar.cc/200?img=12"}:(samples[requested]||{name:"کاربر اینستارا",avatar:"https://i.pravatar.cc/200?img=12"});
+
+function read(key,fallback){
+ try{const x=JSON.parse(localStorage.getItem(key));return x===null?fallback:x;}catch(e){return fallback;}
+}
+function write(key,value){localStorage.setItem(key,JSON.stringify(value));}
+
+let follows=read("instaraFollows",[]);
+if(!Array.isArray(follows)){
+ follows=Object.keys(follows).filter(k=>follows[k]);
+}
+let followersData=read("instaraFollowers",{});
+if(!followersData||Array.isArray(followersData)||typeof followersData!=="object")followersData={};
+
+const targetId=requested||myId;
+const followBtn=document.getElementById("followBtn");
+const editBtn=document.getElementById("editBtn");
+
+document.getElementById("name").textContent=person.name;
+document.getElementById("avatar").src=person.avatar;
+document.getElementById("bio").textContent=isOwn?"به صفحه من در اینستارا خوش آمدید 🌹":"صفحه رسمی "+person.name+" در اینستارا 🌹";
+
+if(isOwn){
+ editBtn.style.display="block";
+ editBtn.onclick=function(){
+  const n=prompt("نام نمایشی خود را وارد کنید:",myName);
+  if(n&&n.trim()){
+   current.name=n.trim();
+   localStorage.setItem("instaraCurrentUser",JSON.stringify(current));
+   document.getElementById("name").textContent=n.trim();
+  }
+ };
 }else{
- name.textContent=current.name||"کاربر اینستارا";
- const saved=localStorage.getItem("instaraProfilePhoto");
- if(saved) avatar.src=saved;
- const posts=JSON.parse(localStorage.getItem("instaraPosts")||"[]");
- document.getElementById("posts").textContent=posts.length;
- posts.forEach(post=>{
-  const src=post.image||post.photo||post.url;
-  if(!src)return;
+ followBtn.style.display="block";
+}
+
+function updateFollowButton(){
+ const active=follows.includes(targetId);
+ followBtn.textContent=active?"دنبال می‌کنید":"دنبال کردن";
+ followBtn.classList.toggle("active",active);
+}
+
+function updateCounts(){
+ const myFollowers=Array.isArray(followersData[myId])?followersData[myId]:[];
+ const targetFollowers=Array.isArray(followersData[targetId])?followersData[targetId]:[];
+ document.getElementById("followers").textContent=isOwn?myFollowers.length:targetFollowers.length;
+ document.getElementById("following").textContent=isOwn?follows.length:0;
+}
+
+followBtn.onclick=function(){
+ if(!targetId||targetId===myId)return;
+ const active=follows.includes(targetId);
+ let list=Array.isArray(followersData[targetId])?followersData[targetId]:[];
+ if(active){
+  follows=follows.filter(x=>x!==targetId);
+  list=list.filter(x=>x!==myId);
+ }else{
+  if(!follows.includes(targetId))follows.push(targetId);
+  if(!list.includes(myId))list.push(myId);
+ }
+ followersData[targetId]=list;
+ write("instaraFollows",follows);
+ write("instaraFollowers",followersData);
+ updateFollowButton();
+ updateCounts();
+ document.getElementById("message").textContent=active?"دنبال کردن لغو شد":"با موفقیت دنبال کردید";
+};
+
+let posts=read("instaraPosts",[]);
+if(!Array.isArray(posts))posts=[];
+let ownPosts=read("instaraOwnPosts",[]);
+if(!Array.isArray(ownPosts))ownPosts=[];
+
+let visiblePosts=[];
+if(isOwn){
+ visiblePosts=posts.filter(p=>String(p.user||"").toLowerCase()===myId||String(p.user||"").toLowerCase()==="me").concat(ownPosts);
+}else{
+ visiblePosts=posts.filter(p=>String(p.user||"").toLowerCase()===requested);
+ if(visiblePosts.length===0&&samples[requested]){
+  visiblePosts=[{image:person.image,caption:"به اینستارا خوش آمدید"}];
+ }
+}
+
+document.getElementById("postCount").textContent=visiblePosts.length;
+const grid=document.getElementById("postGrid");
+if(visiblePosts.length===0){
+ grid.innerHTML='<div class="empty">هنوز پستی منتشر نشده است</div>';
+}else{
+ visiblePosts.forEach(p=>{
   const img=document.createElement("img");
-  img.src=src;
-  img.alt=post.caption||"پست من";
+  img.src=p.image||p.photo||"";
+  img.alt=p.caption||"پست";
   grid.appendChild(img);
  });
- if(grid.children.length) empty.hidden=true;
- const follows=JSON.parse(localStorage.getItem("instaraFollows")||"[]");
- document.getElementById("following").textContent=follows.length;
 }
-window.editName=function(){
- const value=prompt("نام جدید را وارد کنید:",name.textContent);
- if(value&&value.trim()){
-  name.textContent=value.trim();
-  current.name=value.trim();
-  localStorage.setItem("instaraCurrentUser",JSON.stringify(current));
- }
-};
-window.changePhoto=function(event){
- const file=event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=function(){
-  avatar.src=reader.result;
-  localStorage.setItem("instaraProfilePhoto",reader.result);
- };
- reader.readAsDataURL(file);
-};
+updateFollowButton();
+updateCounts();
 })();
 </script>
 </body>
