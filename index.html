@@ -1,12 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INSTARA</title>
+<title>اینستارا | شبکه اجتماعی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f8;color:#242238;font-family:Tahoma,Arial}
+header{background:#21183e;color:white;padding:20px;text-align:center}
+.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
+header p{margin:7px 0 0;color:#ddd}
+nav{display:flex;justify-content:space-around;background:white;padding:14px 5px;position:sticky;top:0;box-shadow:0 2px 8px #ddd}
+nav a{color:#44316f;text-decoration:none;font-size:13px}
+main{max-width:600px;margin:auto;padding:15px}
+.welcome,.post,.menu{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+h2{font-size:19px;color:#5435a0}
+button{border:0;background:#6545c5;color:white;padding:12px 20px;border-radius:10px;font-size:15px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:8px 0;font-family:Tahoma}
+.post p{line-height:2}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+</style>
 </head>
 <body>
-<h1>به INSTARA خوش آمدید ❤️</h1>
-<p>شبکه اجتماعی شما</p>
+<header>
+<div class="logo">INSTARA</div>
+<p>دنیای ارتباط، خلاقیت و دیده‌شدن</p>
+</header>
+<nav>
+<a href="#home">خانه</a>
+<a href="#explore">کاوش</a>
+<a href="#publish">انتشار</a>
+<a href="#profile">پروفایل</a>
+<a href="#wallet">کیف پول</a>
+</nav>
+<main>
+<section class="welcome" id="home">
+<h2>به اینستارا خوش آمدید ❤️</h2>
+<p>اینجا جایی برای اشتراک لحظه‌ها و دیده‌شدن استعدادهای شماست.</p>
+<button onclick="alert('بخش ثبت‌نام در نسخه بعدی فعال می‌شود')">شروع کنید</button>
+</section>
+<section class="menu" id="explore">
+<h2>کاوش</h2>
+<p>به‌زودی پست‌های کاربران اینجا نمایش داده می‌شوند.</p>
+</section>
+<section class="post" id="publish">
+<h2>انتشار پست</h2>
+<input type="file" accept="image/*,video/*">
+<textarea placeholder="چه چیزی می‌خواهید به اشتراک بگذارید؟"></textarea>
+<button onclick="alert('انتشار واقعی در مرحله اتصال سرور فعال می‌شود')">انتشار</button>
+</section>
+<section class="menu" id="profile">
+<h2>پروفایل من</h2>
+<p>پروفایل و دنبال‌کنندگان شما</p>
+</section>
+<section class="menu" id="wallet">
+<h2>کیف پول من</h2>
+<p>موجودی: ۰ تومان</p>
+<p>بخش پاداش و برداشت پس از راه‌اندازی سرور فعال می‌شود.</p>
+</section>
+</main>
+<footer>تمام حقوق متعلق به INSTARA است.</footer>
 </body>
 </html>
