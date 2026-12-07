@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت نام | INSTARA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2fa;font-family:Tahoma,Arial;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.box{background:white;width:100%;max-width:420px;padding:25px;border-radius:18px;box-shadow:0 5px 25px #0001}
+h1{text-align:center;color:#6545c5}
+p{text-align:center;color:#777}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:9px;font-family:Tahoma}
+button{width:100%;padding:14px;background:#6545c5;color:white;border:0;border-radius:9px;font-size:16px;margin-top:12px}
+a{display:block;text-align:center;margin-top:20px;color:#6545c5;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>INSTARA</h1>
+<p>ساخت حساب کاربری جدید</p>
+<form onsubmit="event.preventDefault();alert('برای ثبت نام واقعی، اتصال سرور لازم است.');">
+<input type="text" placeholder="نام و نام خانوادگی" required>
+<input type="text" placeholder="نام کاربری" required>
+<input type="email" placeholder="ایمیل" required>
+<input type="password" placeholder="رمز عبور" required>
+<button type="submit">ساخت حساب</button>
+</form>
+<a href="index.html">بازگشت به صفحه اصلی</a>
+</div>
+</body>
+</html>
