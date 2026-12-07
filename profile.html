@@ -53,72 +53,65 @@ nav a{color:#333;text-decoration:none}
 <a href="post.html">＋ انتشار</a>
 <a href="profile.html">♙ پروفایل</a>
 </nav>
-</body>
-
 <script>
+(function(){
 const people={
  maryam:{name:"مریم",photo:"https://i.pravatar.cc/200?img=5",post:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"},
  ali:{name:"علی",photo:"https://i.pravatar.cc/200?img=8",post:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"},
  sara:{name:"سارا",photo:"https://i.pravatar.cc/200?img=15",post:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800"},
  reza:{name:"رضا",photo:"https://i.pravatar.cc/200?img=20",post:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"}
 };
-
-const params=new URLSearchParams(location.search);
-const requested=params.get("user");
+const params=new URLSearchParams(window.location.search);
+const requested=(params.get("user")||"").trim().toLowerCase();
 const person=people[requested];
-
-let current={};
-try{
- const raw=JSON.parse(localStorage.getItem("instaraCurrentUser")||"null");
- if(raw && typeof raw==="object") current=raw;
-}catch(e){}
-
 const name=document.getElementById("name");
 const avatar=document.getElementById("avatar");
 const grid=document.getElementById("postGrid");
 const empty=document.getElementById("empty");
-
+let current={};
+try{
+ const raw=JSON.parse(localStorage.getItem("instaraCurrentUser")||"null");
+ if(raw&&typeof raw==="object") current=raw;
+}catch(e){}
 if(person){
  name.textContent=person.name;
  avatar.src=localStorage.getItem("instaraProfilePhoto:"+requested)||person.photo;
- document.getElementById("edit").style.display="none";
- document.getElementById("photoButton").style.display="none";
+ document.getElementById("edit").hidden=true;
+ document.getElementById("photoButton").hidden=true;
  document.getElementById("info").textContent="نمایه "+person.name+" در اینستارا";
-
  const img=document.createElement("img");
  img.src=person.post;
+ img.alt="پست "+person.name;
  grid.appendChild(img);
  document.getElementById("posts").textContent="1";
- empty.style.display="none";
+ empty.hidden=true;
 }else{
  name.textContent=current.name||"کاربر اینستارا";
  const saved=localStorage.getItem("instaraProfilePhoto");
  if(saved) avatar.src=saved;
-
  const posts=JSON.parse(localStorage.getItem("instaraPosts")||"[]");
  document.getElementById("posts").textContent=posts.length;
-
  posts.forEach(post=>{
+  const src=post.image||post.photo||post.url;
+  if(!src)return;
   const img=document.createElement("img");
-  img.src=post.image||post.photo||post.url||"";
-  if(img.src) grid.appendChild(img);
+  img.src=src;
+  img.alt=post.caption||"پست من";
+  grid.appendChild(img);
  });
- if(grid.children.length) empty.style.display="none";
-
+ if(grid.children.length) empty.hidden=true;
  const follows=JSON.parse(localStorage.getItem("instaraFollows")||"[]");
  document.getElementById("following").textContent=follows.length;
 }
-
-function editName(){
+window.editName=function(){
  const value=prompt("نام جدید را وارد کنید:",name.textContent);
  if(value&&value.trim()){
   name.textContent=value.trim();
   current.name=value.trim();
   localStorage.setItem("instaraCurrentUser",JSON.stringify(current));
  }
-}
-
-function changePhoto(event){
+};
+window.changePhoto=function(event){
  const file=event.target.files[0];
  if(!file)return;
  const reader=new FileReader();
@@ -127,6 +120,8 @@ function changePhoto(event){
   localStorage.setItem("instaraProfilePhoto",reader.result);
  };
  reader.readAsDataURL(file);
-}
+};
+})();
 </script>
+</body>
 </html>
