@@ -12,7 +12,9 @@ header{background:white;border-bottom:1px solid #ddd;padding:16px;text-align:cen
 main{max-width:500px;margin:auto;padding:12px}
 .stories{display:flex;gap:14px;overflow:auto;background:white;padding:14px;border:1px solid #eee;border-radius:12px;margin-bottom:16px}
 .story{text-align:center;min-width:65px;font-size:12px}
-.story img{width:55px;height:55px;border-radius:50%;border:3px solid #d62976;object-fit:cover}
+.story img{width:55px;height:55px;border-radius:50%;border:3px solid #d62976;object-fit:cover;cursor:pointer}
+.story a{color:#222;text-decoration:none;display:block}
+.story-name{margin-top:5px;cursor:pointer}
 .post{background:white;border:1px solid #ddd;border-radius:12px;margin-bottom:20px;overflow:hidden}
 .user{display:flex;align-items:center;gap:10px;padding:12px}
 .user a{display:flex;align-items:center;gap:10px;color:#222;text-decoration:none}
@@ -27,29 +29,37 @@ main{max-width:500px;margin:auto;padding:12px}
 .comment-box input{flex:1;min-width:0;border:1px solid #ddd;border-radius:20px;padding:10px}
 .comment-box button{background:#c13584;color:white;border:0;border-radius:20px;padding:8px 14px}
 .count{font-size:13px;padding:0 12px;color:#555}
+.story-view{position:fixed;inset:0;background:#111;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;color:white}
+.story-view img{width:100%;max-width:450px;max-height:75vh;object-fit:contain}
+.story-view button{background:#c13584;color:white;border:0;border-radius:20px;padding:12px 25px;margin:12px;font-size:16px}
+.story-view .close{position:absolute;top:15px;right:15px;background:#333}
 </style>
 </head>
 <body>
 <header>INSTARA</header>
 <main>
-<div class="stories">
-<div class="story"><img src="https://i.pravatar.cc/100?img=12"><div>داستان شما</div></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=5"><div>مریم</div></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=8"><div>علی</div></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=15"><div>سارا</div></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=20"><div>رضا</div></div>
-</div>
+<div class="stories" id="stories"></div>
 <div id="feed"></div>
 </main>
+
+<div class="story-view" id="storyView">
+<button class="close" onclick="closeStory()">✕ بستن</button>
+<strong id="storyName"></strong>
+<img id="storyImage" src="">
+<button id="storyProfile">مشاهده پروفایل</button>
+</div>
+
 <script>
 const samples=[
 {user:"maryam",name:"مریم",avatar:"https://i.pravatar.cc/100?img=5",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",caption:"یک روز زیبا 🌸"},
 {user:"ali",name:"علی",avatar:"https://i.pravatar.cc/100?img=8",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",caption:"زندگی زیباست ❤️"},
-{user:"sara",name:"سارا",avatar:"https://i.pravatar.cc/100?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",caption:"آرامش در طبیعت"}
+{user:"sara",name:"سارا",avatar:"https://i.pravatar.cc/100?img=15",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",caption:"آرامش در طبیعت"},
+{user:"reza",name:"رضا",avatar:"https://i.pravatar.cc/100?img=20",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800",caption:"طبیعت زیبا"}
 ];
 
 const currentUser=localStorage.getItem("instaraCurrentUser")||"me";
 const ownPosts=JSON.parse(localStorage.getItem("instaraPosts")||"[]");
+
 const posts=[
 ...ownPosts.map((p,i)=>({
 user:currentUser,
@@ -70,6 +80,48 @@ function openProfile(username){
 location.href="./profile.html?user="+encodeURIComponent(username);
 }
 
+function openStory(person){
+document.getElementById("storyName").textContent=person.name;
+document.getElementById("storyImage").src=person.image;
+document.getElementById("storyProfile").onclick=()=>openProfile(person.user);
+document.getElementById("storyView").style.display="flex";
+}
+
+function closeStory(){
+document.getElementById("storyView").style.display="none";
+document.getElementById("storyImage").src="";
+}
+
+function renderStories(){
+const box=document.getElementById("stories");
+box.innerHTML="";
+
+const mine={
+user:currentUser,
+name:"داستان شما",
+avatar:localStorage.getItem("instaraProfilePhoto")||"https://i.pravatar.cc/100?img=12",
+image:ownPosts.length?(ownPosts[ownPosts.length-1].image||ownPosts[ownPosts.length-1].photo||ownPosts[ownPosts.length-1].url):"https://i.pravatar.cc/100?img=12"
+};
+
+[mine,...samples].forEach(person=>{
+const item=document.createElement("div");
+item.className="story";
+
+const img=document.createElement("img");
+img.src=person.avatar;
+img.alt=person.name;
+img.onclick=()=>openStory(person);
+
+const name=document.createElement("div");
+name.className="story-name";
+name.textContent=person.name;
+name.onclick=()=>openProfile(person.user);
+
+item.append(img,name);
+box.appendChild(item);
+});
+}
+
 function render(){
 const feed=document.getElementById("feed");
 feed.innerHTML="";
@@ -85,10 +137,6 @@ user.className="user";
 
 const profileLink=document.createElement("a");
 profileLink.href="./profile.html?user="+encodeURIComponent(p.user);
-profileLink.addEventListener("click",function(e){
-e.preventDefault();
-openProfile(p.user);
-});
 
 const avatar=document.createElement("img");
 avatar.src=p.avatar;
@@ -183,6 +231,7 @@ showComments();
 });
 }
 
+renderStories();
 render();
 </script>
 </body>
